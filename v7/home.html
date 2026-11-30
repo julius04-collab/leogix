@@ -87,6 +87,33 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
 .desc.off{opacity:0;transform:translateY(10px)}
 .more{position:absolute;font-size:30px;font-weight:300;font-style:italic;color:var(--mute);transform:translate(-50%,0);transition:opacity .6s}
 .more.off{opacity:0}
+
+/* 02 scroll reveal */
+.wd{color:#DADDE3;transition:color .35s ease}
+.ln b .wd{color:#DADDE3}
+.wd.on{color:#8E94A0}.ln b .wd.on{color:var(--ink)}
+.ln .hl .wd{-webkit-text-fill-color:#DADDE3;transition:-webkit-text-fill-color .35s}
+.ln .hl .wd.on{-webkit-text-fill-color:transparent}
+.ic{transition:transform .6s cubic-bezier(.3,1.6,.5,1),opacity .4s}
+.ic.pre{transform:scale(.4) rotate(0deg)!important;opacity:0}
+/* 04 stats bento */
+.stats{height:1060px;background:linear-gradient(180deg,var(--bgM),#fff 30%);display:flex;flex-direction:column;align-items:center;padding-top:110px}
+.stats .eb2{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid rgba(26,29,35,.07);font-size:13px;font-weight:600;color:var(--grey);box-shadow:0 6px 16px -10px rgba(40,20,60,.3)}
+.stats .eb2:before{content:"";width:8px;height:8px;border-radius:2px;transform:rotate(45deg);background:linear-gradient(135deg,var(--g2),var(--g4))}
+.stats h2{font-size:52px;font-weight:500;letter-spacing:-.03em;line-height:1.08;text-align:center;margin-top:22px}
+.stats h2 span{color:var(--mute)}
+.stats .sub{max-width:520px;text-align:center;font-size:16px;margin-top:18px}
+.bento{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:280px 330px;gap:14px;width:1300px;margin-top:64px}
+.cell{position:relative;border-radius:24px;background:#F8F7FB;border:1px solid rgba(26,29,35,.05);padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cell .n{font-size:76px;font-weight:300;letter-spacing:-.04em;line-height:1;color:var(--ink)}
+.cell .n i{font-style:normal;background:linear-gradient(135deg,var(--g2),var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:400}
+.cell b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.cell small{display:block;font-size:14px;color:var(--grey);margin-top:6px}
+.cell.tall{grid-row:span 2;background:#14111C;color:#fff;border:0}
+.cell.tall canvas{position:absolute;inset:0;width:100%;height:100%}
+.cell.tall .n{color:#fff;position:relative}.cell.tall .cap{position:relative;font-size:22px;font-weight:600;line-height:1.25;margin-top:16px;max-width:260px}
+.cell.tall p{position:relative;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75);max-width:280px;align-self:flex-end;text-align:right}
+.cell.b2{grid-row:span 1}.cell.tint{background:linear-gradient(180deg,#F8F7FB,color-mix(in srgb,var(--g3) 7%,#fff))}
 .note{background:#fff;border-radius:20px;padding:20px 24px;font-size:15px;line-height:1.6;color:#3E4450;max-width:1440px}
 .note b{color:var(--ink)}
 </style>
@@ -159,6 +186,21 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
     <div class="more" style="left:930px;top:2010px">More coming…</div>
   </div></div>
 
+
+  <div class="lab"><b>04 · Why it matters</b>Bento of key facts</div>
+  <div class="stage" data-h="1060"><div class="art stats">
+    <div class="eb2">What Leogix changes</div>
+    <h2>Built to never miss a customer,<br><span>without adding a single hire.</span></h2>
+    <p class="sub">Leogix works the hours your team can't, and remembers everything your team forgets.</p>
+    <div class="bento">
+      <div class="cell"><div class="n">100<i>%</i></div><div><b>Of leads get a follow-up</b><small>Not just the hot ones. Leo calls every single lead.</small></div></div>
+      <div class="cell tall"><canvas id="tallSilk" width="840" height="1248"></canvas><div><div class="n">24<i>/7</i></div><div class="cap">Calls and messages answered, any hour</div></div><p>Weekends, holidays and 11 pm questions. Leogix picks up every time.</p></div>
+      <div class="cell"><div class="n">3<i>&nbsp;in 1</i></div><div><b>Products, one memory</b><small>Sales, Ask and Support share what they learn.</small></div></div>
+      <div class="cell tint"><div class="n">0<i>&nbsp;repeats</i></div><div><b>Customers never explain twice</b><small>Every conversation picks up where the last one ended.</small></div></div>
+      <div class="cell"><div class="n">1<i>&nbsp;brain</i></div><div><b>Behind every product</b><small>Learns from every call, chat and question.</small></div></div>
+    </div>
+  </div></div>
+
   <div class="note"><b>Why these palettes:</b> Arnav asked not to stay orange because of Leogix Sales. The orange logo stays the same, but the brand's world now runs from warm into cool, so it isn't tied to any one product. That also leaves room for each future product to own its own part of the range.</div>
 </div>
 
@@ -215,8 +257,33 @@ apply('aurora');requestAnimationFrame(frame);
   }
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);
   document.fonts.ready.then(()=>{centre();upd()});centre();upd();
-  window.__flowSet=v=>{const r=stage.getBoundingClientRect();};
 })();
+
+// ===== 02 word-by-word reveal =====
+(()=>{
+  const stmt=document.querySelector('.about .stmt');const toks=[];
+  function split(el){[...el.childNodes].forEach(n=>{if(n.nodeType===3){const parts=n.textContent.split(/(\s+)/);const frag=document.createDocumentFragment();parts.forEach(p=>{if(!p)return;if(/^\s+$/.test(p)){frag.appendChild(document.createTextNode(p))}else{const sp=document.createElement('span');sp.className='wd';sp.textContent=p;frag.appendChild(sp);toks.push(sp)}});n.replaceWith(frag)}else if(n.classList&&n.classList.contains('ic')){n.classList.add('pre');toks.push(n)}else if(n.nodeType===1)split(n)})}
+  stmt.querySelectorAll('.ln').forEach(split);
+  const stage=stmt.closest('.stage');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function upd(){const r=stage.getBoundingClientRect();let p=reduce?1:(innerHeight*.8-r.top)/(r.height*.75);p=Math.max(0,Math.min(1,p));const k=Math.round(p*toks.length);
+    toks.forEach((t,i)=>{if(t.classList.contains('ic'))t.classList.toggle('pre',i>=k);else t.classList.toggle('on',i<k)})}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+// ===== 04 tall card silk (vertical) =====
+(()=>{
+  const cv=document.getElementById('tallSilk');if(!cv)return;const c=cv.getContext('2d'),W=cv.width,H=cv.height;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fr(ts){const t=reduce?0:ts/1000;c.clearRect(0,0,W,H);
+    for(let i=0;i<7;i++){const g=c.createLinearGradient(0,H,W,0);P[cur].g.forEach((col,j)=>g.addColorStop(j/4,col));
+      c.save();c.globalAlpha=.16+i*.09;c.filter=i<3?`blur(${10-i*3}px)`:'none';c.beginPath();
+      const off=i*30-60,bend=Math.sin(t*.35+i*.6)*40;
+      c.moveTo(W*.15+off,H+20);c.bezierCurveTo(W*.25+off+bend,H*.55,W*.95,H*.6-off*.6,W+40,H*.08+off*.4);
+      c.lineTo(W+40,H*.08+off*.4+260);c.bezierCurveTo(W*.9,H*.78-off*.6,W*.5+off+bend,H*.7,W*.55+off,H+20);c.closePath();
+      c.fillStyle=g;c.fill();c.filter='none';c.globalAlpha=.5;c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.5;c.beginPath();c.moveTo(W*.15+off,H+20);c.bezierCurveTo(W*.25+off+bend,H*.55,W*.95,H*.6-off*.6,W+40,H*.08+off*.4);c.stroke();c.restore()}
+    const v=c.createLinearGradient(0,0,0,H);v.addColorStop(0,'rgba(20,17,28,.85)');v.addColorStop(.35,'rgba(20,17,28,.1)');v.addColorStop(1,'rgba(20,17,28,.35)');c.fillStyle=v;c.fillRect(0,0,W,H);
+    if(!reduce)requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);
+})();
+
 
 </script>
 </body>
