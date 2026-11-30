@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leogix Home Palettes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1A1D23;--grey:#5C6370;--mute:#9AA0AA;--page:#E7E4EC;
+  --g1:#FFB547;--g2:#FF6A5B;--g3:#E9408F;--g4:#8B5CF6;--g5:#3B82F6;--bgT:#FDFCFF;--bgM:#F7F3FB;--bgB:#EFE9F7}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.bar{position:sticky;top:0;z-index:50;background:rgba(231,228,236,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,29,35,.06)}
+.bar .in{max-width:1440px;margin:0 auto;padding:14px 16px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar b{font-size:15px}.bar small{display:block;font-size:13px;color:var(--grey);font-weight:500}
+.pals{display:flex;gap:8px;flex-wrap:wrap}
+.pal{display:flex;align-items:center;gap:10px;height:42px;padding:0 14px 0 8px;border-radius:99px;border:1px solid rgba(26,29,35,.1);background:#fff;font:600 14px Urbanist;color:var(--ink);cursor:pointer}
+.pal i{width:44px;height:24px;border-radius:99px;display:block}
+.pal[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.page{max-width:1440px;margin:0 auto;padding:28px 16px 80px}
+.lab{display:flex;gap:10px;align-items:baseline;margin:0 0 12px;font-size:14px;color:var(--grey)}.lab b{color:var(--ink);font-size:16px}
+.stage{position:relative;width:100%;overflow:hidden;border-radius:24px;margin-bottom:40px;box-shadow:0 30px 70px -34px rgba(40,30,70,.4)}
+.art{position:absolute;left:0;top:0;width:1440px;transform-origin:0 0;overflow:hidden}
+
+/* hero */
+.hero{height:900px;background:linear-gradient(180deg,var(--bgT) 0%,var(--bgM) 45%,var(--bgB) 100%)}
+.hero canvas{position:absolute;left:0;bottom:0;width:1440px;height:560px}
+.hero .glow{position:absolute;inset:0;background:radial-gradient(900px 380px at 50% 18%,rgba(255,255,255,.95),transparent 70%)}
+.nav{position:absolute;left:0;right:0;top:0;height:96px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700}.brand img{width:34px}
+.links{display:flex;gap:44px;font-size:15px;font-weight:500;color:var(--grey)}
+.btn{height:46px;padding:0 22px;border-radius:99px;display:inline-flex;align-items:center;gap:10px;font:600 15px Urbanist;border:0;background:transparent;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;box-shadow:0 10px 24px -10px rgba(26,29,35,.6)}
+.btn.dark i{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;margin-right:-12px}
+.copy{position:absolute;left:0;right:0;top:168px;text-align:center;z-index:3}
+.pill{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:99px;background:rgba(255,255,255,.8);border:1px solid rgba(26,29,35,.07);font-size:13px;font-weight:600;color:var(--grey);margin-bottom:26px}
+.pill .mk{display:flex}.pill .mk img{width:24px;height:24px;border-radius:50%;background:#fff;padding:3px;border:1.5px solid #fff;margin-left:-6px}.pill .mk img:first-child{margin-left:0}
+.hero h1{font-size:76px;line-height:1.02;font-weight:500;letter-spacing:-.035em}
+.hero h1 em{font-weight:300;font-style:italic;letter-spacing:-.02em}
+.sub{font-size:18px;line-height:1.55;color:var(--grey);margin:24px auto 0;max-width:560px}
+.acts{display:flex;justify-content:center;gap:6px;margin-top:32px}
+.chips{position:absolute;left:0;right:0;bottom:44px;z-index:3;display:flex;justify-content:center;gap:12px}
+.chip{display:flex;align-items:center;gap:12px;height:60px;padding:0 20px 0 10px;border-radius:18px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px -14px rgba(40,20,60,.35)}
+.chip img{width:40px;height:40px;padding:6px;border-radius:12px;background:#fff}
+.chip b{font-size:15px;font-weight:600;display:block}
+.chip span{font-size:12px;font-weight:600;color:var(--grey);display:flex;align-items:center;gap:5px}
+.chip span:before{content:"";width:6px;height:6px;border-radius:50%;background:#1DA35B}.chip.soon span:before{background:#C7A13A}
+
+/* section 02 */
+.about{height:640px;background:linear-gradient(180deg,var(--bgT),#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.eb{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--grey)}
+.eb:before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(90deg,var(--g2),var(--g4))}
+.stmt{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ln{display:flex;align-items:center;gap:14px;font-size:44px;font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--mute);white-space:nowrap}
+.ln b{font-weight:600;color:var(--ink)}
+.ln .hl{font-weight:600;background:linear-gradient(90deg,var(--g2),var(--g3) 50%,var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;flex-shrink:0;border:1.5px solid rgba(255,255,255,.9);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,#fff),color-mix(in srgb,var(--c) 26%,#fff));
+  box-shadow:0 10px 20px -8px color-mix(in srgb,var(--c) 45%,transparent),inset 0 2px 2px rgba(255,255,255,.8);color:var(--c)}
+.ic svg{width:26px;height:26px}
+.dv{display:flex;align-items:center;gap:20px;padding-top:24px}
+.dv i{width:200px;height:1.5px;background:linear-gradient(90deg,transparent,var(--g2))}.dv i:last-child{background:linear-gradient(90deg,var(--g4),transparent)}
+.dv span{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px color-mix(in srgb,var(--g3) 14%,transparent),0 8px 20px -6px color-mix(in srgb,var(--g3) 40%,transparent)}
+.dv img{width:28px}
+.note{background:#fff;border-radius:20px;padding:20px 24px;font-size:15px;line-height:1.6;color:#3E4450;max-width:1440px}
+.note b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <div><b>Leogix homepage · palette</b><small>Pick a palette: the ribbon, highlights and icon cards all switch</small></div>
+  <div class="pals" id="pals"></div>
+</div></div>
+
+<div class="page">
+  <div class="lab"><b>01 · Hero</b>Ribbon</div>
+  <div class="stage" data-h="900"><div class="art hero">
+    <div class="glow"></div>
+    <canvas width="2880" height="1120"></canvas>
+    <div class="nav">
+      <div class="brand"><img src="../assets/leogix-mark.png" alt="">Leogix</div>
+      <div class="links"><span>Products</span><span>How it works</span><span>Company</span><span>Trust</span></div>
+      <button class="btn dark">Talk to us</button>
+    </div>
+    <div class="copy">
+      <div class="pill"><span class="mk"><img src="../assets/leogix-sales-logo-sm.png" alt=""><img src="../assets/leogix-ask-logo-sm.png" alt=""><img src="../assets/leogix-support-logo-sm.png" alt=""></span>One family of AI products</div>
+      <h1>The <em>intelligence</em> behind<br>every customer conversation.</h1>
+      <p class="sub">Leogix builds AI products that answer, call and follow up for growing businesses. One mind across every conversation.</p>
+      <div class="acts"><button class="btn dark">Explore products <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></i></button><button class="btn">How it works</button></div>
+    </div>
+    <div class="chips">
+      <div class="chip"><img src="../assets/leogix-sales-logo-sm.png" alt=""><div><b>Leogix Sales</b><span>Live</span></div></div>
+      <div class="chip"><img src="../assets/leogix-ask-logo-sm.png" alt=""><div><b>Leogix Ask</b><span>Live</span></div></div>
+      <div class="chip soon"><img src="../assets/leogix-support-logo-sm.png" alt=""><div><b>Leogix Support</b><span>Coming soon</span></div></div>
+    </div>
+  </div></div>
+
+  <div class="lab"><b>02 · About</b>Statement</div>
+  <div class="stage" data-h="640"><div class="art about">
+    <div class="eb">ABOUT LEOGIX</div>
+    <div class="stmt">
+      <div class="ln"><b>Every missed call</b><span class="ic" style="--c:var(--g2)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/><path d="M15 3.5a6 6 0 0 1 5.5 5.5M15 7a2.5 2.5 0 0 1 2 2"/></svg></span>is a customer</div>
+      <div class="ln">you never meet. Leogix <span class="hl">answers in seconds,</span></div>
+      <div class="ln"><b>day or night,</b><span class="ic" style="--c:var(--g4)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/><path d="M16.5 3.5v3M15 5h3"/></svg></span>and <span class="hl">remembers every</span></div>
+      <div class="ln"><span class="hl">conversation</span><span class="ic" style="--c:var(--g3)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7Z"/><path d="M19 16v4M17 18h4"/></svg></span>like your best person would.</div>
+    </div>
+    <div class="dv"><i></i><span><img src="../assets/leogix-mark.png" alt=""></span><i></i></div>
+  </div></div>
+
+  <div class="note"><b>Why these palettes:</b> Arnav asked not to stay orange because of Leogix Sales. The orange logo stays the same, but the brand's world now runs from warm into cool, so it isn't tied to any one product. That also leaves room for each future product to own its own part of the range.</div>
+</div>
+
+<script>
+const P={
+  aurora:{name:'Aurora',g:['#FFB547','#FF6A5B','#E9408F','#8B5CF6','#3B82F6'],bg:['#FDFCFF','#F7F3FB','#EFE9F7']},
+  dusk:{name:'Dusk',g:['#FF8A6B','#EC4899','#A855F7','#6366F1','#22B8CF'],bg:['#FCFCFF','#F3F2FB','#EAEBF8']},
+  spectrum:{name:'Spectrum',g:['#3B82F6','#8B5CF6','#EC4899','#F75831','#FFC531'],bg:['#FBFCFF','#F4F5FC','#ECEFF9']},
+  warm:{name:'Warm (current)',g:['#FFD04A','#FF8A2A','#F75831','#E8253A','#D6198A'],bg:['#FFFDFB','#FBF4EE','#F7E9E0']}
+};
+let cur='aurora';
+const root=document.documentElement,pals=document.getElementById('pals');
+Object.entries(P).forEach(([k,p])=>{const b=document.createElement('button');b.className='pal';b.type='button';b.dataset.k=k;b.innerHTML=`<i style="background:linear-gradient(90deg,${p.g.join(',')})"></i>${p.name}`;b.onclick=()=>apply(k);pals.appendChild(b)});
+function apply(k){cur=k;const p=P[k];p.g.forEach((c,i)=>root.style.setProperty('--g'+(i+1),c));['bgT','bgM','bgB'].forEach((v,i)=>root.style.setProperty('--'+v,p.bg[i]));
+  pals.querySelectorAll('.pal').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));if(reduce)frame(0)}
+// fit
+const stages=[...document.querySelectorAll('.stage')];
+function fit(){stages.forEach(s=>{const k=s.clientWidth/1440;s.style.height=(+s.dataset.h)*k+'px';s.firstElementChild.style.height=s.dataset.h+'px';s.firstElementChild.style.transform='scale('+k+')'})}
+addEventListener('resize',fit);fit();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ribbon
+const cv=document.querySelector('.hero canvas'),c=cv.getContext('2d'),W=2880,H=1120,D=12,w=2*Math.PI/D;
+const layers=[{base:.40,amp:150,f:1.2,k1:1,k2:1,ph:0,a:.30,blur:28},{base:.47,amp:120,f:1.7,k1:-1,k2:-1,ph:2,a:.40,blur:14},{base:.55,amp:100,f:1.1,k1:2,k2:1,ph:4,a:.55,blur:6},{base:.62,amp:80,f:2.1,k1:-1,k2:-2,ph:1,a:.75,blur:2},{base:.70,amp:55,f:1.5,k1:1,k2:1,ph:3,a:.95,blur:0}];
+const y=(L,x,t)=>{const u=x/W*Math.PI*2;return H*L.base+Math.sin(u*L.f+t*w*L.k1+L.ph)*L.amp+Math.sin(u*L.f*2.3-t*w*L.k2+L.ph*1.7)*L.amp*.35};
+function grad(){const g=c.createLinearGradient(0,0,W,0);P[cur].g.forEach((col,i)=>g.addColorStop(i/4,col));return g}
+function frame(ts){const t=reduce?0:ts/1000;c.clearRect(0,0,W,H);
+  layers.forEach((L,i)=>{c.save();c.filter=L.blur?`blur(${L.blur}px)`:'none';c.beginPath();c.moveTo(0,H+40);for(let x=-24;x<=W+24;x+=16)c.lineTo(x,y(L,x,t));c.lineTo(W+24,H+40);c.closePath();
+    c.globalAlpha=L.a;c.fillStyle=grad();c.fill();const sg=c.createLinearGradient(0,H*L.base-L.amp,0,H);sg.addColorStop(0,'rgba(255,255,255,.55)');sg.addColorStop(.18,'rgba(255,255,255,0)');sg.addColorStop(1,'rgba(255,255,255,.18)');c.globalAlpha=L.a*.9;c.fillStyle=sg;c.fill();
+    c.filter='none';c.globalAlpha=.7-i*.06;c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=2.4;c.beginPath();for(let x=-24;x<=W+24;x+=16){const yy=y(L,x,t);x>-24?c.lineTo(x,yy):c.moveTo(x,yy)}c.stroke();c.restore()});
+  c.globalAlpha=1;const fg=c.createLinearGradient(0,H*.78,0,H);fg.addColorStop(0,'rgba(255,255,255,0)');fg.addColorStop(1,'rgba(255,255,255,.45)');c.fillStyle=fg;c.fillRect(0,H*.78,W,H*.22+40);
+  if(!reduce)requestAnimationFrame(frame)}
+apply('aurora');requestAnimationFrame(frame);
+</script>
+</body>
+</html>
