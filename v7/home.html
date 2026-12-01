@@ -152,7 +152,7 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
 .tt.pre{opacity:0;transform:translateY(16px)}
 
 /* 07 cta + footer */
-.end{height:1400px;background:#fff;padding:40px 40px 0}
+.end{height:1480px;background:#fff;padding:40px 40px 0}
 .cta{position:relative;height:640px;border-radius:40px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;background:#3A2A63}
 .cta .mesh{position:absolute;inset:-20%;background:
   radial-gradient(40% 50% at 15% 30%,var(--g1),transparent 70%),radial-gradient(45% 55% at 40% 80%,var(--g2),transparent 70%),
@@ -180,9 +180,9 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
 .fcol a small{font-size:11px;font-weight:700;color:#94700F;background:#FBF1DA;border-radius:99px;padding:2px 7px;margin-left:6px}
 .fbar{display:flex;justify-content:space-between;align-items:center;margin-top:56px;padding-top:24px;border-top:1px solid rgba(26,29,35,.08);font-size:14px;color:var(--grey)}
 .totop{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:99px;border:1px solid rgba(26,29,35,.12);background:#fff;font:600 14px Urbanist;color:var(--ink)}
-.word{position:absolute;left:0;right:0;bottom:-52px;text-align:center;font-size:330px;font-weight:800;letter-spacing:-.06em;line-height:1;
-  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g5));-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;transition:transform .9s cubic-bezier(.2,.9,.2,1),opacity .9s}
-.word.pre{transform:translateY(120px);opacity:0}
+.word{position:absolute;left:40px;right:40px;bottom:36px;text-align:center;font-size:380px;font-weight:800;letter-spacing:-.03em;line-height:.8;
+  background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g5));-webkit-background-clip:text;background-clip:text;color:transparent;transition:transform 1s cubic-bezier(.2,.9,.2,1),opacity 1s}
+.word.pre{transform:translateY(40px);opacity:.35}
 .note{background:#fff;border-radius:20px;padding:20px 24px;font-size:15px;line-height:1.6;color:#3E4450;max-width:1440px}
 .note b{color:var(--ink)}
 </style>
@@ -305,7 +305,7 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
 
 
   <div class="lab"><b>07 · Closing CTA + footer</b>Scroll: the Leogix wordmark rises at the very bottom</div>
-  <div class="stage" data-h="1400" id="endStage"><div class="art end">
+  <div class="stage" data-h="1480" id="endStage"><div class="art end">
     <div class="cta">
       <div class="mesh"></div><div class="veil"></div>
       <div class="eb">THE LEOGIX ECOSYSTEM</div>
@@ -324,7 +324,7 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
       </div>
       <div class="fbar"><span>© 2026 Leogix. All rights reserved.</span><button class="totop" type="button">Back to top <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 11V3M3.5 6.5 7 3l3.5 3.5"/></svg></button></div>
     </div>
-    <div class="word pre">Leogix</div>
+    <div class="word">LEOGIX</div>
   </div></div>
 
   <div class="note"><b>Why these palettes:</b> Arnav asked not to stay orange because of Leogix Sales. The orange logo stays the same, but the brand's world now runs from warm into cool, so it isn't tied to any one product. That also leaves room for each future product to own its own part of the range.</div>
@@ -420,7 +420,7 @@ apply('aurora');requestAnimationFrame(frame);
 // ===== 07 wordmark rise =====
 (()=>{
   const st=document.getElementById('endStage');if(!st)return;const w=st.querySelector('.word');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function upd(){const r=st.getBoundingClientRect();w.classList.toggle('pre',!reduce&&r.bottom>innerHeight+120)}
+  function upd(){const r=st.getBoundingClientRect();w.classList.toggle('pre',!reduce&&r.bottom>innerHeight+260)}
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
   st.querySelector('.totop').addEventListener('click',()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
 })();
