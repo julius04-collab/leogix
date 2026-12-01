@@ -114,6 +114,26 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
 .cell.tall .n{color:#fff;position:relative}.cell.tall .cap{position:relative;font-size:22px;font-weight:600;line-height:1.25;margin-top:16px;max-width:260px}
 .cell.tall p{position:relative;font-size:14px;line-height:1.5;color:rgba(255,255,255,.75);max-width:280px;align-self:flex-end;text-align:right}
 .cell.b2{grid-row:span 1}.cell.tint{background:linear-gradient(180deg,#F8F7FB,color-mix(in srgb,var(--g3) 7%,#fff))}
+
+/* 05 beliefs */
+.believe{height:1120px;background:#14111C;color:#fff;padding:120px 120px 0}
+.believe .eb{color:rgba(255,255,255,.6)}
+.believe h2{font-size:60px;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-top:18px}
+.believe h2 em{font-weight:300;font-style:italic;background:linear-gradient(90deg,var(--g2),var(--g3),var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
+.believe .top{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.believe .top p{max-width:380px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.6)}
+.rows{position:relative;margin-top:80px}
+.glowbar{position:absolute;left:-120px;right:-120px;height:190px;top:0;pointer-events:none;transition:transform .8s cubic-bezier(.6,.05,.2,1);opacity:.5;
+  background:linear-gradient(90deg,transparent 0%,var(--g1) 15%,var(--g2) 32%,var(--g3) 50%,var(--g4) 68%,var(--g5) 85%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 20%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 20%,transparent 100%)}
+.glowbar:after{content:"";position:absolute;left:0;right:0;top:46%;height:8%;background:linear-gradient(90deg,transparent 30%,rgba(255,255,255,.35),transparent 70%);animation:sheen 4s linear infinite}
+@keyframes sheen{0%{transform:translateX(-40%)}100%{transform:translateX(40%)}}
+.row{position:relative;display:grid;grid-template-columns:220px 1fr 420px;align-items:center;gap:40px;height:190px;border-top:1px solid rgba(255,255,255,.1);transition:opacity .6s}
+.row:last-child{border-bottom:1px solid rgba(255,255,255,.1)}
+.row .no{font-size:84px;font-weight:200;letter-spacing:-.04em;color:rgba(255,255,255,.9)}
+.row h3{font-size:36px;font-weight:600;letter-spacing:-.02em}
+.row p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.7)}
+.row.dim{opacity:.28}
 .note{background:#fff;border-radius:20px;padding:20px 24px;font-size:15px;line-height:1.6;color:#3E4450;max-width:1440px}
 .note b{color:var(--ink)}
 </style>
@@ -201,6 +221,19 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
     </div>
   </div></div>
 
+
+  <div class="lab"><b>05 · What we believe</b>Scroll: the glow moves to each principle</div>
+  <div class="stage" data-h="1120" id="beliefStage"><div class="art believe">
+    <div class="top"><div><div class="eb">WHAT WE BELIEVE</div><h2>What makes<br>intelligence <em>real.</em></h2></div><p>Artificial intelligence answers. Real intelligence understands. These four ideas shape every Leogix product.</p></div>
+    <div class="rows">
+      <div class="glowbar"></div>
+      <div class="row"><span class="no">01</span><h3>It understands, not just responds.</h3><p>Real intelligence grasps context and intent, not only keywords.</p></div>
+      <div class="row"><span class="no">02</span><h3>It learns from every moment.</h3><p>Each interaction makes the whole ecosystem a little wiser.</p></div>
+      <div class="row"><span class="no">03</span><h3>It works as one.</h3><p>No product is an island. Knowledge flows between all of them.</p></div>
+      <div class="row"><span class="no">04</span><h3>It stays human.</h3><p>Intelligence should feel natural, honest and easy for anyone to use.</p></div>
+    </div>
+  </div></div>
+
   <div class="note"><b>Why these palettes:</b> Arnav asked not to stay orange because of Leogix Sales. The orange logo stays the same, but the brand's world now runs from warm into cool, so it isn't tied to any one product. That also leaves room for each future product to own its own part of the range.</div>
 </div>
 
@@ -267,6 +300,14 @@ apply('aurora');requestAnimationFrame(frame);
   const stage=stmt.closest('.stage');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function upd(){const r=stage.getBoundingClientRect();let p=reduce?1:(innerHeight*.8-r.top)/(r.height*.75);p=Math.max(0,Math.min(1,p));const k=Math.round(p*toks.length);
     toks.forEach((t,i)=>{if(t.classList.contains('ic'))t.classList.toggle('pre',i>=k);else t.classList.toggle('on',i<k)})}
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+})();
+
+// ===== 05 beliefs =====
+(()=>{
+  const st=document.getElementById('beliefStage');if(!st)return;const rows=[...st.querySelectorAll('.row')],bar=st.querySelector('.glowbar');const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function upd(){const r=st.getBoundingClientRect();let p=(innerHeight*.6-r.top-r.height*.3)/(r.height*.6);p=Math.max(0,Math.min(.999,p));const i=reduce?0:Math.floor(p*4);
+    rows.forEach((row,j)=>row.classList.toggle('dim',!reduce&&j!==i));bar.style.transform='translateY('+(i*190)+'px)'}
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 // ===== 04 tall card silk (vertical) =====
