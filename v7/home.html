@@ -136,19 +136,19 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
 .row.dim{opacity:.28}
 
 /* 06 trust */
-.trust{height:900px;background:linear-gradient(180deg,#F6F4FA,#fff 60%);display:flex;align-items:center;justify-content:center}
+.trust{height:860px;background:linear-gradient(180deg,#F6F4FA,#fff 60%);display:flex;align-items:center;justify-content:center}
 .trust svg.loop{position:absolute;left:0;top:0;width:1440px;height:900px;overflow:visible}
-.tcard{position:relative;width:1180px;height:560px;border-radius:36px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);
-  box-shadow:0 40px 80px -40px rgba(60,30,90,.35),inset 0 1px 0 #fff;display:grid;grid-template-columns:1fr 1.05fr;gap:48px;padding:64px;align-items:center}
-.tcard h2{font-size:56px;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-top:18px}
+.tcard{position:relative;width:1360px;height:680px;border-radius:40px;background:rgba(255,255,255,.78);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 40px 80px -40px rgba(60,30,90,.35),inset 0 1px 0 #fff;display:grid;grid-template-columns:1fr 1.1fr;gap:64px;padding:80px;align-items:center}
+.tcard h2{font-size:68px;font-weight:500;letter-spacing:-.03em;line-height:1.05;margin-top:18px}
 .tcard h2 em{font-weight:300;font-style:italic;background:linear-gradient(90deg,var(--g2),var(--g3),var(--g4));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:6px}
 .tcard .sub{text-align:left;margin:20px 0 0;max-width:420px;font-size:17px}
 .tcard a{display:inline-flex;align-items:center;gap:8px;margin-top:30px;font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:1.5px solid color-mix(in srgb,var(--g3) 50%,transparent);padding-bottom:4px}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tt{border-radius:22px;padding:24px;background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--c) 6%,#fff));border:1px solid rgba(26,29,35,.06);box-shadow:0 14px 30px -22px color-mix(in srgb,var(--c) 60%,transparent);transition:opacity .6s,transform .6s}
-.tt .ic{width:46px;height:46px;border-radius:14px;margin-bottom:18px}.tt .ic svg{width:22px;height:22px}
-.tt b{display:block;font-size:18px;font-weight:600;letter-spacing:-.01em}
-.tt small{display:block;font-size:14px;line-height:1.5;color:var(--grey);margin-top:6px}
+.tt{border-radius:24px;padding:30px;background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--c) 6%,#fff));border:1px solid rgba(26,29,35,.06);box-shadow:0 14px 30px -22px color-mix(in srgb,var(--c) 60%,transparent);transition:opacity .6s,transform .6s}
+.tt .ic{width:52px;height:52px;border-radius:15px;margin-bottom:22px}.tt .ic svg{width:22px;height:22px}
+.tt b{display:block;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.tt small{display:block;font-size:15px;line-height:1.5;color:var(--grey);margin-top:6px}
 .tt.pre{opacity:0;transform:translateY(16px)}
 
 /* 07 cta + footer */
@@ -284,14 +284,8 @@ body{background:var(--page);font-family:Urbanist,system-ui,sans-serif;color:var(
   </div></div>
 
 
-  <div class="lab"><b>06 · Trust</b>Scroll: the ribbon wraps the card, then the tiles rise</div>
-  <div class="stage" data-h="900" id="trustStage"><div class="art trust">
-    <svg class="loop" viewBox="0 0 1440 900" aria-hidden="true">
-      <defs><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="1340" y2="0"><stop offset="0" style="stop-color:var(--g1)"/><stop offset=".25" style="stop-color:var(--g2)"/><stop offset=".5" style="stop-color:var(--g3)"/><stop offset=".75" style="stop-color:var(--g4)"/><stop offset="1" style="stop-color:var(--g5)"/></linearGradient>
-      <filter id="tglow" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-      <path id="tLoopG" fill="none" stroke="url(#tg)" stroke-width="12" stroke-opacity=".3" filter="url(#tglow)" stroke-linecap="round"/>
-      <path id="tLoop" fill="none" stroke="url(#tg)" stroke-width="3" stroke-linecap="round"/>
-    </svg>
+  <div class="lab"><b>06 · Trust</b>Scroll: the tiles rise in one by one</div>
+  <div class="stage" data-h="860" id="trustStage"><div class="art trust">
     <div class="tcard">
       <div><div class="eb">TRUST</div><h2>Intelligence<br>you can <em>trust.</em></h2><p class="sub">Real intelligence is only useful if it's safe. Here's how Leogix protects every business in the ecosystem.</p><a href="#">Read how we protect your data <span>→</span></a></div>
       <div class="tgrid">
@@ -404,16 +398,10 @@ apply('aurora');requestAnimationFrame(frame);
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 
-// ===== 06 trust loop =====
+// ===== 06 trust tiles =====
 (()=>{
-  const st=document.getElementById('trustStage');if(!st)return;
-  // a loop that sweeps in from the left, wraps the card like a shield and trails off right
-  const D="M40 470 C90 470 124 440 124 380 L126 300 C128 190 200 130 330 130 L1110 122 C1250 120 1314 190 1316 310 L1318 560 C1320 690 1190 760 1010 780 C880 794 790 822 720 852 C650 822 560 794 430 780 C250 760 124 690 124 560 L124 505";
-  const a=document.getElementById('tLoop'),g=document.getElementById('tLoopG');[a,g].forEach(p=>p.setAttribute('d',D));
-  const len=a.getTotalLength();[a,g].forEach(p=>{p.style.strokeDasharray=len;p.style.strokeDashoffset=len});
-  const tiles=[...st.querySelectorAll('.tt')];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function upd(){const r=st.getBoundingClientRect();let p=reduce?1:(innerHeight*.85-r.top)/(r.height*.7);p=Math.max(0,Math.min(1,p));
-    [a,g].forEach(e=>e.style.strokeDashoffset=len*(1-p));tiles.forEach((t,i)=>{t.classList.toggle('pre',p<.45+i*.12);t.style.transitionDelay=(i*.05)+'s'})}
+  const st=document.getElementById('trustStage');if(!st)return;const tiles=[...st.querySelectorAll('.tt')];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function upd(){const r=st.getBoundingClientRect();let p=reduce?1:(innerHeight*.85-r.top)/(r.height*.7);p=Math.max(0,Math.min(1,p));tiles.forEach((t,i)=>t.classList.toggle('pre',p<.3+i*.1))}
   addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 
