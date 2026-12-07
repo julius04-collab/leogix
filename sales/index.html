@@ -113,6 +113,85 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 @keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
 .hero-fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,transparent,var(--bg));z-index:7;pointer-events:none}
 
+
+/* ===== section 2: how Leo works ===== */
+.how{position:relative;padding:110px 24px 120px;background:var(--bg)}
+.how .hd{text-align:center;max-width:760px;margin:0 auto}
+.eb{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--grey)}
+.eb:before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(90deg,var(--amber),var(--rose))}
+.how h2{margin-top:16px;font-size:54px;line-height:1.05;font-weight:500;letter-spacing:-.035em}
+.how h2 em{font-weight:300;font-style:italic;background:linear-gradient(100deg,var(--amber),var(--orange) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.how .hd p{margin-top:16px;font-size:17px;line-height:1.55;color:var(--grey)}
+.pipe{position:relative;max-width:1200px;margin:64px auto 0}
+.pipe svg.line{position:absolute;left:0;top:0;width:100%;height:60px;overflow:visible;pointer-events:none}
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{position:relative;display:flex;flex-direction:column;gap:18px;transition:opacity .6s,transform .6s}
+.step.off{opacity:.35;transform:translateY(16px)}
+.badge{position:relative;z-index:2;display:flex;align-items:center;gap:10px;height:60px}
+.badge .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:#fff;color:var(--grey);box-shadow:0 0 0 1px rgba(26,29,35,.08);transition:background .5s,color .5s,box-shadow .5s}
+.step:not(.off) .badge .n{background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;box-shadow:0 10px 22px -10px rgba(247,88,49,.7)}
+.badge .t{font-size:12px;font-weight:700;color:var(--orange);background:#FFF1EA;padding:4px 9px;border-radius:99px;font-variant-numeric:tabular-nums}
+.vis{position:relative;height:320px;border-radius:28px;background:linear-gradient(180deg,#FFF6F0,#FFEDE3);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 60px -40px rgba(120,40,10,.45);overflow:hidden;padding:26px 22px}
+.step h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.step p{font-size:15.5px;line-height:1.55;color:var(--grey);margin-top:-8px}
+/* app-styled pieces */
+.ap{background:#fff;border-radius:16px;box-shadow:0 14px 30px -18px rgba(26,29,35,.35);font-size:13px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.src{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:#fff;font-size:12.5px;font-weight:600;box-shadow:0 6px 14px -8px rgba(26,29,35,.3);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.src i{width:7px;height:7px;border-radius:50%}
+.step.off .src{opacity:0;transform:translateY(-24px)}
+.src:nth-child(2){transition-delay:.08s}.src:nth-child(3){transition-delay:.16s}.src:nth-child(4){transition-delay:.24s}
+.lead{margin-top:22px;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .7s .25s cubic-bezier(.2,.8,.2,1),opacity .6s .25s}
+.step.off .lead{opacity:0;transform:translateY(20px)}
+.lead .r1{display:flex;justify-content:space-between;align-items:center}
+.lead b{font-size:15px;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 8px;border-radius:99px;font-size:11px;font-weight:700}
+.pill:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.lead .proj{font-size:12px;color:var(--grey);margin-top:-6px}
+.sel{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sel span{display:flex;align-items:center;gap:6px;height:32px;padding:0 9px;border:1px solid #E5E7EB;border-radius:9px;font-size:12px}
+.sel .ai{width:20px;height:20px;border-radius:50%;background:#FFF1EC;color:#C2410C;font-size:9px;font-weight:700;display:grid;place-items:center}
+.lead .r3{display:flex;justify-content:space-between;align-items:center;padding-top:8px;border-top:1px solid #F1F3F6;font-size:11px;color:var(--mute)}
+.callb{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border-radius:99px;background:#E7F6EC;color:#15803D;font-weight:600;font-size:12px}
+.callc{background:var(--ink);color:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.step.off .callc{opacity:0;transform:translateY(20px)}
+.callc .top{display:flex;align-items:center;gap:10px}
+.callc .av{width:38px;height:38px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:700;font-size:13px;position:relative}
+.callc .av:after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid rgba(247,88,49,.4);animation:ping 1.8s ease-out infinite}
+.callc small{display:block;font-size:11px;color:rgba(255,255,255,.65)}
+.callc .k{display:block;font-size:10px;font-weight:700;letter-spacing:.08em;color:#FF9A7A}
+.wave{display:flex;align-items:center;gap:2px;height:30px}
+.wave i{flex:1;border-radius:2px;background:rgba(255,255,255,.25);height:30%}
+.step:not(.off) .wave i{background:var(--orange);animation:wv 1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:25%}50%{height:100%}}
+.callc .tm{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}
+.wa{margin-top:14px;margin-left:auto;max-width:86%;background:#D9FDD3;border-radius:14px 4px 14px 14px;padding:9px 11px;font-size:12.5px;line-height:1.45;box-shadow:0 8px 18px -12px rgba(26,29,35,.35);transition:transform .6s .5s cubic-bezier(.3,1.5,.5,1),opacity .4s .5s}
+.step.off .wa{opacity:0;transform:scale(.8) translateY(10px)}
+.wa .who{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;color:#C2410C}
+.wa .file{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.05);font-size:11.5px;font-weight:600}
+.wa .tk{display:block;text-align:right;font-size:10px;color:#3B82F6;margin-top:2px}
+.sum{padding:14px;display:flex;flex-direction:column;gap:8px;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.step.off .sum{opacity:0;transform:translateY(20px)}
+.sum .k{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#B54A2E}
+.sum p{font-size:12.5px;line-height:1.5;color:var(--ink);margin:0}
+.learn{margin-top:10px;padding:4px 14px;transition:transform .7s .2s cubic-bezier(.2,.8,.2,1),opacity .6s .2s}
+.step.off .learn{opacity:0;transform:translateY(20px)}
+.learn div{display:flex;justify-content:space-between;padding:7px 0;font-size:12px;border-top:1px solid #F1F3F6}.learn div:first-child{border-top:0}
+.learn span{color:var(--grey)}.learn b{font-weight:600}
+.stamp{position:absolute;right:16px;top:14px;padding:6px 12px;border-radius:10px;border:2px solid #16A34A;color:#16A34A;font-weight:800;font-size:13px;letter-spacing:.04em;background:rgba(255,255,255,.85);transform:rotate(-8deg);transition:transform .5s .7s cubic-bezier(.3,1.8,.5,1),opacity .3s .7s}
+.step.off .stamp{opacity:0;transform:rotate(-8deg) scale(2)}
+@media (prefers-reduced-motion:reduce){.step,.step *{transition:none!important;animation:none!important}}
+@media (max-width:900px){
+  .how{padding:80px 18px 90px}.how h2{font-size:31px}.how .hd p{font-size:16px}
+  .pipe{margin-top:40px;padding-left:52px}
+  .pipe svg.line{display:none}
+  .mline2{position:absolute;left:29px;top:22px;bottom:40px;width:2px;border-radius:2px;background:rgba(26,29,35,.08)}
+  .mline2 i{display:block;width:100%;height:0;background:linear-gradient(180deg,var(--amber),var(--orange),var(--rose));border-radius:2px}
+  .steps{grid-template-columns:1fr;gap:44px}
+  .badge{margin-left:-44px}
+  .vis{height:auto;min-height:290px}
+}
+@media (min-width:901px){.mline2{display:none}}
 @media (prefers-reduced-motion:reduce){.rise,.phone.rise,.card.rise{opacity:1;transform:none;transition:none}.float,.arc .glow,.c-call .av:after,.c-call .bars i{animation:none}}
 
 @media (max-width:1100px){.links{display:none}.c-call{left:calc(50% - 400px)}.c-score{left:calc(50% - 380px)}.c-visit{left:calc(50% + 170px)}.c-wa{left:calc(50% + 180px)}}
@@ -174,6 +253,61 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   <div class="hero-fade"></div>
 </header>
 
+<section class="how" id="how">
+  <div class="hd">
+    <span class="eb">HOW IT WORKS</span>
+    <h2>From new lead to site visit,<br><em>on autopilot.</em></h2>
+    <p>Leo takes over the moment a lead comes in, and hands your team a buyer who's ready.</p>
+  </div>
+  <div class="pipe" id="pipe">
+    <svg class="line" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="pg" x1="0" x2="1"><stop offset="0" stop-color="#FFB547"/><stop offset=".5" stop-color="#F75831"/><stop offset="1" stop-color="#E8406C"/></linearGradient></defs>
+      <path d="M22 30 H1180" stroke="rgba(26,29,35,.08)" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" fill="none"/>
+      <path id="pline" d="M22 30 H1180" stroke="url(#pg)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+    <div class="mline2"><i></i></div>
+    <div class="steps">
+      <article class="step off">
+        <div class="badge"><span class="n">01</span><span class="t">0:00</span></div>
+        <div class="vis">
+          <div class="srcs"><span class="src"><i style="background:#3B82F6"></i>Website form</span><span class="src"><i style="background:#16A34A"></i>99acres</span><span class="src"><i style="background:#1877F2"></i>Facebook ad</span><span class="src"><i style="background:#F5A524"></i>Walk-in</span></div>
+          <div class="ap lead">
+            <div class="r1"><b>Rahul Sharma</b><span class="pill" style="background:#EAF3FF;color:#1D5FC2">New</span></div>
+            <div class="proj">Shree Kunj Greens · ₹1.2 – 1.5 Cr</div>
+            <div class="sel"><span><i style="width:7px;height:7px;border-radius:50%;background:#8B5CF6;display:inline-block"></i>New lead</span><span><span class="ai">AI</span>AI agent</span></div>
+            <div class="r3"><span>Added just now · from 99acres</span><span class="callb"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</span></div>
+          </div>
+        </div>
+        <h3>A lead comes in</h3>
+        <p>From your website, 99acres, Facebook ads or a walk-in, every lead lands in Leogix Sales instantly.</p>
+      </article>
+      <article class="step off">
+        <div class="badge"><span class="n">02</span><span class="t">0:08</span></div>
+        <div class="vis">
+          <div class="callc">
+            <div class="top"><span class="av">RS</span><div><span class="k">LEO IS CALLING</span><b style="font-size:14px">Rahul Sharma</b><small>+91 98•• ••4120</small></div></div>
+            <div class="wave"><i style="animation-delay:-0.00s"></i><i style="animation-delay:-0.07s"></i><i style="animation-delay:-0.14s"></i><i style="animation-delay:-0.21s"></i><i style="animation-delay:-0.28s"></i><i style="animation-delay:-0.35s"></i><i style="animation-delay:-0.42s"></i><i style="animation-delay:-0.49s"></i><i style="animation-delay:-0.56s"></i><i style="animation-delay:-0.63s"></i><i style="animation-delay:-0.70s"></i><i style="animation-delay:-0.77s"></i><i style="animation-delay:-0.84s"></i><i style="animation-delay:-0.91s"></i><i style="animation-delay:-0.98s"></i><i style="animation-delay:-0.05s"></i><i style="animation-delay:-0.12s"></i><i style="animation-delay:-0.19s"></i><i style="animation-delay:-0.26s"></i><i style="animation-delay:-0.33s"></i><i style="animation-delay:-0.40s"></i><i style="animation-delay:-0.47s"></i><i style="animation-delay:-0.54s"></i><i style="animation-delay:-0.61s"></i><i style="animation-delay:-0.68s"></i><i style="animation-delay:-0.75s"></i></div>
+            <div class="tm"><span>0:08</span><span>Asking about budget and timeline</span></div>
+          </div>
+          <div class="wa"><span class="who">LEO · SKY RISE</span>Hi Rahul ji, here's the Shree Kunj Greens brochure with the Tower B floor plans.<span class="file"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Shree Kunj Greens.pdf</span><span class="tk">10:37 ✓✓</span></div>
+        </div>
+        <h3>Leo calls in seconds</h3>
+        <p>Leo calls, asks the right questions and follows up on WhatsApp until they reply.</p>
+      </article>
+      <article class="step off">
+        <div class="badge"><span class="n">03</span><span class="t">2:02</span></div>
+        <div class="vis">
+          <span class="stamp">BOOKED ✓</span>
+          <div class="ap sum"><span class="pill" style="background:#E7F7EC;color:#15803D;align-self:flex-start">Site visit · Sat 11 Oct, 11 am</span><span class="k">✦ AI SUMMARY</span><p>Rahul confirmed his visit to Shree Kunj Greens. He's comparing 3 BHK units in Tower B and will bring his wife.</p></div>
+          <div class="ap learn"><div><span>Looking for</span><b>3 BHK, Tower B</b></div><div><span>Budget</span><b>₹1.2 – 1.5 Cr</b></div><div><span>Visiting with</span><b>His wife</b></div></div>
+        </div>
+        <h3>Your team meets a ready buyer</h3>
+        <p>Leo books the site visit, writes the summary and tells your team exactly what the buyer wants.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <script>
 (()=>{
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -192,6 +326,20 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   function stop(){live=false;btn.classList.remove('live');btn.setAttribute('aria-pressed','false');txt.textContent='Hear Leo on a call';if('speechSynthesis'in window)speechSynthesis.cancel()}
   btn.addEventListener('click',()=>{if(live)return stop();live=true;btn.classList.add('live');btn.setAttribute('aria-pressed','true');txt.textContent='Stop';
     if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(line);u.rate=1;u.pitch=1;u.onend=stop;speechSynthesis.speak(u)}else setTimeout(stop,4000)});
+})();
+
+// ===== section 2: the pipeline draws as you scroll =====
+(()=>{
+  const pipe=document.getElementById('pipe'),line=document.getElementById('pline'),steps=[...pipe.querySelectorAll('.step')],mfill=pipe.querySelector('.mline2 i');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const len=line.getTotalLength();line.style.strokeDasharray=len;line.style.strokeDashoffset=len;
+  function upd(){
+    const r=pipe.getBoundingClientRect(),mobile=innerWidth<=900;
+    if(mobile){const h=Math.max(0,Math.min(r.height-60,innerHeight*.7-r.top));mfill.style.height=(reduce?r.height:h)+'px';steps.forEach(st=>st.classList.toggle('off',!reduce&&st.getBoundingClientRect().top>innerHeight*.72));return}
+    let p=reduce?1:(innerHeight*.78-r.top)/(r.height*.75);p=Math.max(0,Math.min(1,p));
+    line.style.strokeDashoffset=len*(1-p);steps.forEach((st,i)=>st.classList.toggle('off',p<i/3+.04));
+  }
+  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 })();
 </script>
 </body>
