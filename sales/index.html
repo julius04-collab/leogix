@@ -238,6 +238,8 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 .kc{width:118px;height:118px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;position:relative}
 .kc svg{width:46px;height:46px}
 .kc.av{background:radial-gradient(circle at 35% 30%,#3A3F48,#1A1D23);color:#fff;font-size:34px;font-weight:700;box-shadow:inset 0 0 0 6px rgba(255,255,255,.0),0 0 0 6px #EADCF5}
+.kc.ph{overflow:hidden;background:#ddd;box-shadow:0 0 0 6px var(--ring,#EADCF5)}.kc.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.kp .kc.ph{box-shadow:none;border:6px solid var(--ring)!important}
 .kc.ok{background:linear-gradient(140deg,#C9A7F0,#A27BE0);color:#fff}
 .kc.ok svg{transform:scale(0);transition:transform .6s 1.1s cubic-bezier(.3,1.8,.5,1)}
 .kin.on .kc.ok svg{transform:none}
@@ -252,7 +254,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 @media (max-width:760px){
   .kp.g2{width:76px!important}.kp.g3{width:72px!important}.kp.g4{width:86px!important}
   .kin{padding:90px 10px 110px}.krows,.krow{gap:7px}
-  .kp{height:52px}.kc{width:52px;height:52px}.kc svg{width:22px;height:22px}.kc.av{font-size:16px;box-shadow:0 0 0 3px #EADCF5}
+  .kp{height:52px}.kc{width:52px;height:52px}.kc svg{width:22px;height:22px}.kc.ph{box-shadow:0 0 0 3px var(--ring,#EADCF5)}.kp .kc.ph{border-width:3px!important}
   .kp.t{font-size:37px;padding:0 15px 0 12px;letter-spacing:-.04em}.kp.plain{padding:0 6px}
   .kchip{width:34px;height:34px;border-radius:11px}.kchip svg{width:18px;height:18px}
   .kin:not(.on) .krow:nth-child(odd){transform:translateX(-60px)}.kin:not(.on) .krow:nth-child(even){transform:translateX(60px)}
@@ -386,9 +388,9 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 </section>
 <section class="kin" id="kin" aria-label="Every lead gets a call in seconds">
   <div class="krows" aria-hidden="true">
-    <div class="krow"><span class="kp t g1">Every lead</span><span class="kc av">RS</span><span class="kp g2" style="width:340px"></span></div>
+    <div class="krow"><span class="kp t g1">Every lead</span><span class="kc ph"><img src="media/face-1.jpg" alt=""></span><span class="kp g2" style="width:340px"></span></div>
     <div class="krow"><span class="kp g3" style="width:250px;justify-content:center"><span class="kchip"><svg viewBox="0 0 24 24" fill="none" stroke="#F75831" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span></span><span class="kp t w">gets a call</span><span class="kc ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span></div>
-    <div class="krow"><span class="kc" style="background:#25D366;box-shadow:0 0 0 6px #D7F5E1"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.3-.5-1-1.6-1-3.1S7.3 7.3 7.6 7s.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6a8.5 8.5 0 0 0 1.6 2 7.8 7.8 0 0 0 2.3 1.4c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3a2 2 0 0 1-.3 1.2Z"/></svg></span><span class="kp t plain">in seconds.</span><span class="kp g4" style="width:300px"><span class="kc" style="background:var(--ink)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span></span></div>
+    <div class="krow"><span class="kc ph" style="--ring:#D6E6FB"><img src="media/face-2.jpg" alt=""></span><span class="kp t plain">in seconds.</span><span class="kp g4" style="width:300px"><span class="kc ph" style="--ring:#F6D9CF"><img src="media/face-arnav.jpg" alt=""></span></span></div>
   </div>
   <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Every lead gets a call in seconds.</p>
 </section>
