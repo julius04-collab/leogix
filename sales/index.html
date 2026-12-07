@@ -301,6 +301,96 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   .mlist li{gap:11px;align-items:flex-start}.mlist .st{font-size:11.5px;padding:4px 8px}.mlist .tx b{font-size:14px}.mlist .tx small{font-size:12px}
   .mbadge{display:none}
 }
+
+/* ===== section 6: features bento (light) ===== */
+.feat{padding:40px 20px 150px;background:var(--bg)}
+.feat .hd{text-align:center;max-width:760px;margin:0 auto}
+.feat .eb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid rgba(26,29,35,.08);font-size:13px;font-weight:600;color:var(--grey)}
+.feat .eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.feat h2{margin-top:18px;font-size:54px;line-height:1.04;font-weight:500;letter-spacing:-.035em}
+.feat h2 span{background:linear-gradient(90deg,var(--amber),var(--orange) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.fgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:340px;gap:16px;max-width:1180px;margin:56px auto 0}
+.fc2{position:relative;border-radius:28px;padding:28px;background:#fff;border:1px solid rgba(26,29,35,.06);box-shadow:0 30px 70px -50px rgba(120,40,10,.45);overflow:hidden;display:flex;flex-direction:column;
+  transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.fc2.pre{opacity:0;transform:translateY(36px)}
+.fc2 h3{font-size:24px;font-weight:600;letter-spacing:-.02em}
+.fc2 p{margin-top:8px;font-size:15px;line-height:1.5;color:var(--grey);max-width:320px}
+.fc2 .art{margin-top:auto;position:relative}
+.f-call{grid-column:span 4;background:#141218;color:#fff;border-color:transparent}
+.f-call p{color:rgba(255,255,255,.6)}
+.f-call:after{content:"";position:absolute;right:-120px;bottom:-160px;width:520px;height:420px;background:radial-gradient(closest-side,rgba(247,88,49,.35),transparent 70%);pointer-events:none}
+.f-wa{grid-column:span 2;grid-row:span 2}
+.f-camp,.f-qa{grid-column:span 2}
+.f-coach,.f-rep{grid-column:span 3}
+.ftag{display:inline-flex;align-self:flex-start;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;background:#FFF1EC;color:#C23F1B;font-size:12px;font-weight:700;margin-bottom:16px}
+.f-call .ftag{background:rgba(255,255,255,.08);color:#FFB08F}
+/* call */
+.callart{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+.playb{width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(135deg,var(--amber),var(--orange) 55%,var(--rose));box-shadow:0 14px 34px -12px rgba(247,88,49,.8);transition:transform .2s}
+.playb:hover{transform:scale(1.06)}.playb:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.cwave{flex:1;display:flex;align-items:center;gap:4px;height:64px}
+.cwave i{flex:1;border-radius:9px;background:rgba(255,255,255,.22);height:16%}
+.on .cwave i{animation:cw 1.3s ease-in-out infinite}
+@keyframes cw{0%,100%{height:16%}50%{height:var(--h)}}
+.cwave i:nth-child(-n+9){background:linear-gradient(var(--amber),var(--orange))}
+.ctr{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.ctr span{font-size:13px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);opacity:0;transform:translateY(8px);transition:all .5s}
+.ctr span b{color:#fff;font-weight:600}
+.on .ctr span{opacity:1;transform:none}.ctr span:nth-child(2){transition-delay:.5s}.ctr span:nth-child(3){transition-delay:1s}
+/* whatsapp */
+.wabox{background:#EFEAE2;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;height:100%}
+.f-wa .art{flex:1;display:flex;margin-top:22px}
+.wtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.wtop .lr{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#C23F1B;background:#FFF1EC;padding:5px 10px;border-radius:99px}
+.wtop .lr:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.wtop .to{font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;background:#fff;border:1px solid #E3DED7}
+.bub{max-width:86%;padding:10px 12px;border-radius:14px;font-size:13px;line-height:1.4;background:#fff;opacity:0;transform:translateY(10px) scale(.97);transition:all .5s cubic-bezier(.3,1.3,.5,1)}
+.bub small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;color:var(--mute);margin-bottom:2px}
+.bub.me{align-self:flex-end;background:#DCF8C6}.bub.me small{color:#15803D}
+.on .bub{opacity:1;transform:none}
+.bub:nth-of-type(2){transition-delay:.5s}.bub:nth-of-type(3){transition-delay:1.1s}.bub:nth-of-type(4){transition-delay:1.7s}.bub:nth-of-type(5){transition-delay:2.3s}
+.bub .doc{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.7);font-size:12px;font-weight:600}
+.booked{align-self:center;font-size:12px;font-weight:700;color:#15803D;background:#E7F7EE;padding:6px 12px;border-radius:99px;opacity:0;transition:opacity .5s 2.9s}
+.on .booked{opacity:1}
+/* campaigns ring */
+.ring2{display:flex;align-items:center;gap:20px}
+.ring2 svg{width:120px;height:120px;transform:rotate(-90deg);flex-shrink:0}
+.ring2 .bg{fill:none;stroke:#F2EEEA;stroke-width:12}
+.ring2 .fg{fill:none;stroke:url(#fg2);stroke-width:12;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1.6s .3s cubic-bezier(.2,.8,.2,1)}
+.on .ring2 .fg{stroke-dashoffset:82}
+.ring2 .ct{position:absolute;left:0;top:0;width:120px;height:120px;display:grid;place-items:center;text-align:center}
+.ring2 .ct b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1}.ring2 .ct small{font-size:11px;color:var(--mute);font-weight:600}
+.leg{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--grey)}
+.leg span{display:flex;align-items:center;gap:8px}.leg i{width:8px;height:8px;border-radius:50%}
+.leg b{color:var(--ink);font-weight:700;margin-left:auto;padding-left:12px}
+/* QA */
+.qa{display:flex;flex-direction:column;gap:10px}
+.qa .sc{display:flex;align-items:baseline;gap:6px}.qa .sc b{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1}.qa .sc small{color:var(--mute);font-weight:600;font-size:14px}
+.qa .sc .ex{margin-left:auto;font-size:12px;font-weight:700;color:#15803D;background:#E7F7EE;padding:4px 10px;border-radius:99px}
+.qrow{display:grid;grid-template-columns:110px 1fr 28px;align-items:center;gap:10px;font-size:13px;color:var(--grey)}
+.qrow .tr{height:7px;border-radius:9px;background:#F2EEEA;overflow:hidden}.qrow .tr i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--amber),var(--orange));transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.on .qrow .tr i{width:var(--w)}.qrow:nth-child(3) .tr i{transition-delay:.15s}.qrow:nth-child(4) .tr i{transition-delay:.3s}
+.qrow b{color:var(--ink);text-align:right}
+/* coaching */
+.tip{display:flex;gap:14px;padding:18px;border-radius:20px;background:linear-gradient(135deg,#FFF6F1,#FDEFF4);border:1px solid #FBE3DA;opacity:0;transform:translateY(12px);transition:all .6s .2s}
+.on .tip{opacity:1;transform:none}
+.tip .ic{width:40px;height:40px;border-radius:14px;background:var(--orange);color:#fff;display:grid;place-items:center;flex-shrink:0}
+.tip small{font-size:12px;font-weight:700;color:#C23F1B}.tip b{display:block;margin-top:3px;font-size:16px;font-weight:600;line-height:1.35}
+.tip .by{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);font-weight:600}
+.tip .by span{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700}
+/* reports */
+.rep{display:flex;align-items:flex-end;gap:24px}
+.rep .big b{display:block;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1}.rep .big small{font-size:13px;color:var(--mute);font-weight:600}
+.rep .big .up{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#15803D;background:#E7F7EE;padding:4px 10px;border-radius:99px}
+.bars2{flex:1;display:flex;align-items:flex-end;gap:8px;height:120px}
+.bars2 i{flex:1;border-radius:8px 8px 4px 4px;background:#F2EEEA;height:0;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bars2 i:last-child{background:linear-gradient(var(--orange),var(--amber))}
+.on .bars2 i{height:var(--h)}
+.bars2 i:nth-child(2){transition-delay:.06s}.bars2 i:nth-child(3){transition-delay:.12s}.bars2 i:nth-child(4){transition-delay:.18s}.bars2 i:nth-child(5){transition-delay:.24s}.bars2 i:nth-child(6){transition-delay:.3s}.bars2 i:nth-child(7){transition-delay:.36s}
+@media (max-width:980px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.fc2{min-height:320px}.f-call{grid-column:span 2}.f-wa{grid-column:span 2;grid-row:auto;min-height:520px}.f-camp,.f-qa,.f-coach,.f-rep{grid-column:span 1}}
+@media (max-width:760px){.feat{padding:20px 12px 100px}.feat h2{font-size:34px}.fgrid{grid-template-columns:1fr;margin-top:36px;gap:12px}.f-call,.f-wa,.f-camp,.f-qa,.f-coach,.f-rep{grid-column:auto}.fc2{padding:22px;border-radius:24px;min-height:300px}.fc2 h3{font-size:21px}
+  .rep{flex-direction:column;align-items:stretch;gap:14px}.bars2{height:90px}.playb{width:54px;height:54px}}
+@media (prefers-reduced-motion:reduce){.fc2,.fc2 *{transition:none!important;animation:none!important}.fc2.pre{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.rise,.phone.rise,.card.rise{opacity:1;transform:none;transition:none}.float,.arc .glow,.c-call .av:after,.c-call .bars i{animation:none}}
 
 @media (max-width:1100px){.links{display:none}.c-call{left:calc(50% - 400px)}.c-score{left:calc(50% - 380px)}.c-visit{left:calc(50% + 170px)}.c-wa{left:calc(50% + 180px)}}
@@ -448,6 +538,70 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
     <div class="mft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span id="mF"></span></div>
   </div>
 </section>
+<section class="feat" id="features" aria-label="Features">
+  <div class="hd"><span class="eb">Features</span><h2>Everything your sales team needs.<br><span>In one place.</span></h2></div>
+  <div class="fgrid" id="fgrid">
+    <article class="fc2 f-call pre">
+      <span class="ftag">AI calling</span>
+      <h3>Calls that sound human</h3>
+      <p>Leo calls in a natural voice, asks the right questions and logs every answer to the lead.</p>
+      <div class="art">
+        <div class="callart"><button class="playb" type="button" id="fPlay" aria-label="Hear Leo on a call"><svg width="22" height="22" viewBox="0 0 14 14" fill="#fff"><path d="M4 2.5v9l7-4.5z"/></svg></button><div class="cwave" aria-hidden="true"><i style="--h:40%;animation-delay:-0.00s"></i><i style="--h:70%;animation-delay:-0.17s"></i><i style="--h:95%;animation-delay:-0.34s"></i><i style="--h:60%;animation-delay:-0.51s"></i><i style="--h:85%;animation-delay:-0.68s"></i><i style="--h:50%;animation-delay:-0.85s"></i><i style="--h:100%;animation-delay:-1.02s"></i><i style="--h:65%;animation-delay:-1.19s"></i><i style="--h:80%;animation-delay:-0.06s"></i><i style="--h:35%;animation-delay:-0.23s"></i><i style="--h:55%;animation-delay:-0.40s"></i><i style="--h:75%;animation-delay:-0.57s"></i><i style="--h:45%;animation-delay:-0.74s"></i><i style="--h:90%;animation-delay:-0.91s"></i><i style="--h:30%;animation-delay:-1.08s"></i><i style="--h:60%;animation-delay:-1.25s"></i><i style="--h:40%;animation-delay:-0.12s"></i><i style="--h:70%;animation-delay:-0.29s"></i><i style="--h:50%;animation-delay:-0.46s"></i><i style="--h:35%;animation-delay:-0.63s"></i><i style="--h:60%;animation-delay:-0.80s"></i><i style="--h:45%;animation-delay:-0.97s"></i><i style="--h:30%;animation-delay:-1.14s"></i><i style="--h:50%;animation-delay:-0.01s"></i></div></div>
+        <div class="ctr"><span>Looking for <b>3 BHK</b></span><span>Budget <b>₹1.2–1.5 Cr</b></span><span>Visit <b>Sat, 11 am</b></span></div>
+      </div>
+    </article>
+    <article class="fc2 f-wa pre">
+      <span class="ftag">WhatsApp inbox</span>
+      <h3>Every chat, handled</h3>
+      <p>Leo replies, shares brochures and books visits on WhatsApp. Take over with one tap.</p>
+      <div class="art"><div class="wabox">
+        <div class="wtop"><span class="lr">Leo is replying</span><span class="to">Take over</span></div>
+        <div class="bub"><small>RAHUL</small>Hi, I just saw your website for Shree Kunj Greens.</div>
+        <div class="bub me"><small>LEO</small>Hello Rahul ji! Are you looking at a 2 BHK or a 3 BHK?</div>
+        <div class="bub"><small>RAHUL</small>3 BHK in Tower B. Budget around 1.2 to 1.5 Cr.</div>
+        <div class="bub me"><small>LEO</small>Here's the brochure. Would Saturday 11 am work for a visit?<span class="doc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F75831" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Shree Kunj Greens.pdf</span></div>
+        <span class="booked">✓ Site visit booked · Sat, 11 am</span>
+      </div></div>
+    </article>
+    <article class="fc2 f-camp pre">
+      <span class="ftag">Campaigns</span>
+      <h3>Call a whole list</h3>
+      <p>Pick a list, and Leo works through it.</p>
+      <div class="art"><div class="ring2" style="position:relative">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="fg2" x1="0" x2="1"><stop offset="0" stop-color="#FFB547"/><stop offset=".6" stop-color="#F75831"/><stop offset="1" stop-color="#E8406C"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg>
+        <div class="ct"><span><b id="cpN">0</b><small>called</small></span></div>
+        <div class="leg"><span><i style="background:#16A34A"></i>Interested<b>61</b></span><span><i style="background:var(--orange)"></i>Visits<b>18</b></span><span><i style="background:#D4CEC8"></i>Remaining<b>82</b></span></div>
+      </div></div>
+    </article>
+    <article class="fc2 f-qa pre">
+      <span class="ftag">Call QA</span>
+      <h3>Every call, scored</h3>
+      <p>Leo reviews each call out of 100.</p>
+      <div class="art"><div class="qa">
+        <div class="sc"><b>84</b><small>/ 100</small><span class="ex">Excellent call</span></div>
+        <div class="qrow"><span>Politeness</span><span class="tr"><i style="--w:90%"></i></span><b>9</b></div>
+        <div class="qrow"><span>Listening</span><span class="tr"><i style="--w:90%"></i></span><b>9</b></div>
+        <div class="qrow"><span>Objections</span><span class="tr"><i style="--w:70%"></i></span><b>7</b></div>
+      </div></div>
+    </article>
+    <article class="fc2 f-coach pre">
+      <span class="ftag">Coaching</span>
+      <h3>Tips that make your team better</h3>
+      <p>Leo learns from every call and coaches each person on what to improve.</p>
+      <div class="art"><div class="tip"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2"/></svg></span><span><small>Tip for this week</small><b>Share the carpet area and possession date early in the call.</b><span class="by"><span>P</span>For Pooja · from 12 calls</span></span></div></div>
+    </article>
+    <article class="fc2 f-rep pre">
+      <span class="ftag">Reports</span>
+      <h3>See what's working</h3>
+      <p>Calls, visits and bookings by project, source and person.</p>
+      <div class="art"><div class="rep">
+        <div class="big"><b id="rpN">0</b><small>site visits this month</small><br><span class="up">↑ 18% vs last month</span></div>
+        <div class="bars2" aria-hidden="true"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:100%"></i></div>
+      </div></div>
+    </article>
+  </div>
+  <p style="text-align:center;margin-top:18px;font-size:12.5px;color:var(--mute)">Sample data shown.</p>
+</section>
 
 
 <script>
@@ -510,6 +664,16 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   addEventListener('resize',knob);set('ai');
   const io=new IntersectionObserver(e=>{clearInterval(t);if(e[0].isIntersecting)t=setInterval(()=>{if(auto)set(cur==='ai'?'man':'ai')},5000)},{threshold:.4});io.observe(sec);
   document.fonts&&document.fonts.ready.then(knob);
+})();
+
+// ===== section 6: features cards rise, then animate =====
+(()=>{
+  const cards=[...document.querySelectorAll('#fgrid .fc2')];
+  const count=(el,to,d=1400)=>{const t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;c.classList.remove('pre');setTimeout(()=>{c.classList.add('on');
+    if(c.classList.contains('f-camp'))count(document.getElementById('cpN'),248);if(c.classList.contains('f-rep'))count(document.getElementById('rpN'),32)},300);io.unobserve(c)}),{threshold:.25});
+  cards.forEach(c=>io.observe(c));
+  const fp=document.getElementById('fPlay'),hear=document.getElementById('hear');if(fp&&hear)fp.addEventListener('click',()=>hear.click());
 })();
 </script>
 </body>
