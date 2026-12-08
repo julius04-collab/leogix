@@ -542,6 +542,48 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 @media (max-width:980px){.tw{grid-template-columns:1fr}}
 @media (max-width:760px){.talk{padding:90px 12px 100px}.talk h2{font-size:34px}.talk .tp{font-size:16px}.tw{margin-top:36px}.stagec{min-height:460px;padding:30px 18px 22px;border-radius:26px}.orbw{width:190px;height:190px}.orb{width:160px;height:160px}.line{font-size:18px;min-height:100px}.dm{padding:13px 14px;gap:12px}.dm .pb{width:40px;height:40px}.dm b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.orb:before,.orbw .rg{animation:none!important}.orb{transition:none}}
+
+/* ===== pricing ===== */
+.price{padding:150px 20px 40px;background:var(--bg)}
+.price .hd{text-align:center;max-width:760px;margin:0 auto}
+.price .eb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid rgba(26,29,35,.08);font-size:13px;font-weight:600;color:var(--grey)}
+.price .eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.price h2{margin-top:18px;font-size:54px;line-height:1.04;font-weight:500;letter-spacing:-.035em}
+.price h2 span{background:linear-gradient(90deg,var(--amber),var(--orange) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.price .pp{margin:16px auto 0;font-size:17px;line-height:1.55;color:var(--grey);max-width:520px}
+.bill{display:inline-flex;align-items:center;padding:5px;margin-top:30px;background:#fff;border-radius:99px;border:1px solid rgba(26,29,35,.07);position:relative}
+.bill button{position:relative;z-index:1;height:44px;padding:0 20px;border:0;border-radius:99px;background:transparent;font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:color .3s}
+.bill button[aria-pressed=true]{color:#fff}
+.bill .sv{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:99px;background:#E7F7EE;color:#15803D}
+.bill .kn2{position:absolute;top:5px;bottom:5px;border-radius:99px;background:var(--ink);transition:left .4s cubic-bezier(.3,1.3,.5,1),width .4s cubic-bezier(.3,1.3,.5,1)}
+.bill button:focus-visible,.plan a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.plans{max-width:1180px;margin:48px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:32px 28px;border-radius:30px;background:#fff;border:1px solid rgba(26,29,35,.06);box-shadow:0 30px 70px -55px rgba(120,40,10,.5)}
+.plan.pop{background:#141218;color:#fff;border-color:transparent;box-shadow:0 40px 80px -40px rgba(247,88,49,.55);overflow:hidden}
+.plan.pop:after{content:"";position:absolute;right:-140px;top:-160px;width:420px;height:360px;background:radial-gradient(closest-side,rgba(247,88,49,.35),transparent 70%);pointer-events:none}
+.plan .nm{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:18px;font-weight:700}
+.plan .bd{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:var(--orange);color:#fff}
+.plan .ds{margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--grey);min-height:44px}
+.plan.pop .ds{color:rgba(255,255,255,.6)}
+.plan .pr2{margin-top:22px;display:flex;align-items:baseline;gap:6px}
+.plan .pr2 b{font-size:48px;font-weight:600;letter-spacing:-.035em;line-height:1}
+.plan .pr2 small{font-size:14px;color:var(--mute);font-weight:600}.plan.pop .pr2 small{color:rgba(255,255,255,.5)}
+.plan .yr{margin-top:6px;font-size:13px;color:var(--mute);min-height:18px}.plan.pop .yr{color:rgba(255,255,255,.5)}
+.plan .cta2{margin-top:24px;display:flex;align-items:center;justify-content:center;height:52px;border-radius:99px;font-size:15.5px;font-weight:700;text-decoration:none;color:var(--ink);background:#F6F2EF;transition:transform .2s;position:relative;z-index:1}
+.plan .cta2:hover{transform:translateY(-2px)}
+.plan.pop .cta2{background:linear-gradient(135deg,var(--amber),var(--orange) 55%,var(--rose));color:#fff;box-shadow:0 14px 30px -12px rgba(247,88,49,.7)}
+.plan ul{list-style:none;margin-top:26px;padding-top:22px;border-top:1px solid #F1EEEB;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.plan.pop ul{border-color:rgba(255,255,255,.1)}
+.plan li{display:flex;gap:10px;font-size:14.5px;line-height:1.45}
+.plan li:before{content:"";flex-shrink:0;width:18px;height:18px;margin-top:1px;border-radius:50%;background:#FFF1EC url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F75831' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan.pop li:before{background-color:rgba(247,88,49,.18)}
+.plan li.hd2{font-weight:700;font-size:13px;color:var(--mute)}.plan li.hd2:before{display:none}.plan.pop li.hd2{color:rgba(255,255,255,.5)}
+.credits{max-width:1180px;margin:16px auto 0;display:flex;align-items:center;gap:14px;padding:18px 22px;border-radius:22px;background:#fff;border:1px solid rgba(26,29,35,.06);font-size:14.5px;color:var(--grey)}
+.credits .ic{width:38px;height:38px;border-radius:12px;background:#FFF1EC;color:var(--orange);display:grid;place-items:center;flex-shrink:0}
+.credits b{color:var(--ink)}
+.price .smp{text-align:center;margin-top:14px;font-size:12.5px;color:var(--mute)}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px}.credits{max-width:520px}}
+@media (max-width:760px){.price{padding:90px 12px 30px}.price h2{font-size:34px}.price .pp{font-size:16px}.plan{padding:26px 22px;border-radius:24px}.plan .pr2 b{font-size:42px}.credits{align-items:flex-start;font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.rise,.phone.rise,.card.rise{opacity:1;transform:none;transition:none}.float,.arc .glow,.c-call .av:after,.c-call .bars i{animation:none}}
 
 @media (max-width:1100px){.links{display:none}.c-call{left:calc(50% - 400px)}.c-score{left:calc(50% - 380px)}.c-visit{left:calc(50% + 170px)}.c-wa{left:calc(50% + 180px)}}
@@ -565,7 +607,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   <nav class="nav rise" aria-label="Main">
     <a class="brand" href="#top"><img src="../assets/leogix-sales-logo-sm.png" alt="">Leogix <span>Sales</span></a>
     <div class="links">
-      <a class="on" href="#top">Home</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#modes">RI Mode</a><a href="#faq">FAQ</a>
+      <a class="on" href="#top">Home</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#modes">RI Mode</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </div>
     <div class="right"><a class="login" href="#">Log in</a><a class="demo" href="#demo">Book a demo</a></div>
   </nav>
@@ -777,6 +819,26 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
     </div>
   </div>
 </section>
+<section class="price" id="pricing" aria-label="Pricing">
+  <div class="hd"><span class="eb">Pricing</span><h2>Simple plans.<br><span>Grow when you’re ready.</span></h2><p class="pp">Every plan includes Leo, RI Mode and Manual. Pay for the team size and credits you need.</p>
+    <div class="bill" role="group" aria-label="Billing"><span class="kn2" id="kn2"></span><button type="button" id="bM" aria-pressed="true">Monthly</button><button type="button" id="bY" aria-pressed="false">Yearly <span class="sv">Save 20%</span></button></div></div>
+  <div class="plans">
+    <article class="plan"><div class="nm">Starter</div><p class="ds">For small teams getting their first leads handled by Leo.</p>
+      <div class="pr2"><b data-m="₹4,999" data-y="₹3,999">₹4,999</b><small>/ month</small></div><p class="yr" data-m="Billed monthly" data-y="₹47,988 billed yearly">Billed monthly</p>
+      <a class="cta2" href="#demo">Start with Starter</a>
+      <ul><li>Up to 3 team members</li><li>1,000 RI credits a month</li><li>RI calling and WhatsApp</li><li>RI Mode and Manual</li><li>Lead management and forms</li><li>Call recordings and transcripts</li></ul></article>
+    <article class="plan pop"><div class="nm">Growth <span class="bd">Most popular</span></div><p class="ds">For growing teams that want Leo running their whole pipeline.</p>
+      <div class="pr2"><b data-m="₹12,999" data-y="₹10,399">₹12,999</b><small>/ month</small></div><p class="yr" data-m="Billed monthly" data-y="₹1,24,788 billed yearly">Billed monthly</p>
+      <a class="cta2" href="#demo">Start with Growth</a>
+      <ul><li class="hd2">Everything in Starter, plus</li><li>Up to 10 team members</li><li>5,000 RI credits a month</li><li>Campaigns for whole lists</li><li>Call QA and coaching</li><li>Reports by team and source</li><li>Priority support</li></ul></article>
+    <article class="plan"><div class="nm">Enterprise</div><p class="ds">For large sales teams with custom needs and volume.</p>
+      <div class="pr2"><b data-m="Custom" data-y="Custom">Custom</b></div><p class="yr" data-m="Tailored to your team" data-y="Tailored to your team">Tailored to your team</p>
+      <a class="cta2" href="#demo">Talk to sales</a>
+      <ul><li class="hd2">Everything in Growth, plus</li><li>Unlimited team members</li><li>Custom credit volume</li><li>Custom integrations</li><li>Dedicated success manager</li><li>Onboarding and training</li></ul></article>
+  </div>
+  <div class="credits"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></span><span><b>How credits work:</b> Leo uses credits for calls and WhatsApp messages. Your balance is always shown in the top bar, and you can top up anytime.</span></div>
+  <p class="smp">Sample pricing shown.</p>
+</section>
 <section class="faq" id="faq" aria-label="Frequently asked questions">
   <div class="fqw">
     <div class="fqside"><span class="eb">FAQ</span><h2>Questions,<br><span>answered.</span></h2><p class="fl2">Can’t find what you’re looking for? <a href="#demo">Book a demo</a> and we’ll walk you through it.</p></div>
@@ -799,7 +861,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
     <div><a class="brand" href="#top"><img src="../assets/leogix-sales-logo-sm.png" alt="">Leogix <span>Sales</span></a>
       <p class="tl">Real Intelligence that runs your sales, from first lead to final sale.</p>
       <a class="eco2" href="../v7/"><img src="../assets/leogix-mark.png" alt="">Part of the Leogix ecosystem</a></div>
-    <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#whatsapp">WhatsApp</a></li><li><a href="#modes">RI Mode &amp; Manual</a></li><li><a href="#features">Features</a></li><li><a href="#industries">Industries</a></li><li><a href="#talk">Talk to Leo</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#whatsapp">WhatsApp</a></li><li><a href="#modes">RI Mode &amp; Manual</a></li><li><a href="#features">Features</a></li><li><a href="#industries">Industries</a></li><li><a href="#talk">Talk to Leo</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
     <div><h4>Leogix</h4><ul><li><a href="../v7/">Leogix</a></li><li><a href="https://ask.leogix.com">Leogix Ask</a></li><li><a href="#" aria-disabled="true">Leogix Support</a><span class="soon">Soon</span></li></ul></div>
     <div><h4>Get started</h4><ul><li><a href="#demo">Book a demo</a></li><li><a href="#">Log in</a></li><li><a href="#faq">FAQ</a></li></ul></div>
   </div>
@@ -908,6 +970,14 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   btns.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;sec.classList.add('stop');clearInterval(t);set(i)}));
   set(0);
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;loop()},{threshold:.3}).observe(sec);
+})();
+
+// ===== pricing: monthly / yearly =====
+(()=>{const m=document.getElementById('bM'),y=document.getElementById('bY'),kn=document.getElementById('kn2');
+  function set(yr){m.setAttribute('aria-pressed',!yr);y.setAttribute('aria-pressed',yr);const b=yr?y:m;kn.style.left=b.offsetLeft+'px';kn.style.width=b.offsetWidth+'px';
+    document.querySelectorAll('#pricing [data-m]').forEach(e=>e.textContent=yr?e.dataset.y:e.dataset.m)}
+  m.addEventListener('click',()=>set(false));y.addEventListener('click',()=>set(true));addEventListener('resize',()=>set(y.getAttribute('aria-pressed')==='true'));set(false);
+  document.fonts&&document.fonts.ready.then(()=>set(y.getAttribute('aria-pressed')==='true'));
 })();
 // ===== section 8: one FAQ open at a time =====
 (()=>{const qs=[...document.querySelectorAll('.faq .q')];qs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)qs.forEach(o=>{if(o!==d)o.open=false})}))})();
