@@ -392,41 +392,45 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   .rep{flex-direction:column;align-items:stretch;gap:14px}.bars2{height:90px}.playb{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){.fc2,.fc2 *{transition:none!important;animation:none!important}.fc2.pre{opacity:1;transform:none}}
 
-/* ===== section 7: built for real estate (dark) ===== */
-.fit{position:relative;margin:0 16px;padding:110px 40px;border-radius:40px;background:#100E15;color:#fff;overflow:hidden;isolation:isolate}
-.fit:before{content:"";position:absolute;right:-200px;top:-200px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(247,88,49,.26),rgba(255,181,71,.08) 55%,transparent 75%);z-index:-1}
-.fwrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:60px;align-items:center}
-.fit .eb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:rgba(255,255,255,.7)}
-.fit .eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
-.fit h2{margin-top:18px;font-size:54px;line-height:1.04;font-weight:500;letter-spacing:-.035em}
-.fit h2 span{color:var(--orange)}
-.fit .fp{margin-top:16px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.6);max-width:460px}
-.fpts{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
-.fpt{display:flex;gap:12px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
-.fpt .ic{width:36px;height:36px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;background:rgba(247,88,49,.14);color:#FF8A65}
-.fpt b{display:block;font-size:15px;font-weight:600}.fpt small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.55)}
-.inv{border-radius:28px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);position:relative}
-.ihd{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.ihd b{font-size:17px;font-weight:600}.ihd small{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-top:2px}
-.ihd .ai{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(247,88,49,.15);color:#FF9B7A;white-space:nowrap}
-.igrid{margin-top:20px;display:grid;grid-template-columns:34px repeat(6,minmax(0,1fr));gap:6px;align-items:center}
-.igrid .fl{font-size:11px;font-weight:700;color:rgba(255,255,255,.35);text-align:right;padding-right:4px}
-.u{height:26px;border-radius:7px;background:rgba(255,255,255,.06);transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s,background .4s}
-.on .u{transform:none;opacity:1}
-.on .u.a{background:rgba(22,163,74,.55)}.on .u.b{background:rgba(247,88,49,.75)}.on .u.h{background:rgba(255,181,71,.6)}
-.u.hl{position:relative;z-index:2}
-.on .u.hl{background:rgba(22,163,74,.55);animation:hlb .1s 2.2s forwards}
-@keyframes hlb{to{background:#F75831;box-shadow:0 0 0 3px #fff,0 0 24px rgba(247,88,49,.9)}}
-.pop{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 50px -20px rgba(0,0,0,.7);white-space:nowrap;opacity:0;transform:translateY(8px) scale(.96);transition:all .5s 2.4s cubic-bezier(.3,1.4,.5,1)}
-.on .pop{opacity:1;transform:none}
-.pop .ic{width:32px;height:32px;border-radius:10px;background:var(--orange);color:#fff;display:grid;place-items:center}
-.pop b{display:block;font-size:13.5px}.pop small{font-size:12px;color:var(--grey)}
-.ileg{margin-top:18px;display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.6)}
-.ileg span{display:inline-flex;align-items:center;gap:6px}.ileg i{width:10px;height:10px;border-radius:3px}
-@media (max-width:980px){.fwrap{grid-template-columns:1fr;gap:44px}}
-@media (max-width:760px){.fit{margin:0 10px;padding:80px 18px;border-radius:30px}.fit h2{font-size:34px}.fit .fp{font-size:16px}.fpts{grid-template-columns:1fr}.inv{padding:18px}.igrid{gap:4px;grid-template-columns:26px repeat(6,minmax(0,1fr))}.u{height:20px;border-radius:5px}.pop{padding:10px 12px}}
-@media (prefers-reduced-motion:reduce){.u,.pop{transition:none!important;animation:none!important}}
-
+/* ===== section 7: one Leo, every industry (dark) ===== */
+.ind{position:relative;margin:0 16px;padding:110px 40px;border-radius:40px;background:#100E15;color:#fff;overflow:hidden;isolation:isolate}
+.ind:before{content:"";position:absolute;left:50%;bottom:-300px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(247,88,49,.26),rgba(255,181,71,.08) 55%,transparent 75%);z-index:-1}
+.ind .hd{text-align:center;max-width:760px;margin:0 auto}
+.ind .eb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:rgba(255,255,255,.7)}
+.ind .eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.ind h2{margin-top:18px;font-size:54px;line-height:1.04;font-weight:500;letter-spacing:-.035em}
+.ind h2 span{color:var(--orange)}
+.ind .ip{margin:16px auto 0;font-size:17px;line-height:1.55;color:rgba(255,255,255,.6);max-width:540px}
+.iw{max-width:1100px;margin:56px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,480px);gap:40px;align-items:center}
+.ichips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ich{display:flex;align-items:center;gap:12px;padding:16px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:15.5px;font-weight:600;text-align:left;cursor:pointer;transition:background .3s,border-color .3s,transform .2s;position:relative;overflow:hidden}
+.ich:hover{background:rgba(255,255,255,.08)}
+.ich:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.ich .ic{width:36px;height:36px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);transition:all .3s}
+.ich[aria-pressed=true]{background:rgba(247,88,49,.12);border-color:rgba(247,88,49,.5)}
+.ich[aria-pressed=true] .ic{background:var(--orange);color:#fff}
+.ich .pg{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--orange)}
+.ich[aria-pressed=true] .pg{animation:ipg 5s linear forwards}
+.ind.stop .ich .pg{display:none}
+@keyframes ipg{to{width:100%}}
+.ichat{border-radius:28px;padding:22px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);min-height:360px;display:flex;flex-direction:column}
+.ichd{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ichd .a{width:42px;height:42px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ichd b{display:block;font-size:16px}.ichd small{font-size:13px;color:rgba(255,255,255,.5)}
+.ichd .tg{margin-left:auto;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);white-space:nowrap}
+.imsgs{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 0}
+.ib{max-width:85%;padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.45;opacity:0;transform:translateY(10px);transition:all .5s cubic-bezier(.3,1.3,.5,1)}
+.ib small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;margin-bottom:3px;opacity:.6}
+.ib.them{background:rgba(255,255,255,.08)}
+.ib.leo{align-self:flex-end;background:linear-gradient(135deg,#FF7A45,#F75831);color:#fff}
+.ichat.on .ib{opacity:1;transform:none}.ichat.on .ib.leo{transition-delay:.6s}
+.iout{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;background:#fff;color:var(--ink);opacity:0;transform:translateY(10px) scale(.97);transition:all .5s 1.3s cubic-bezier(.3,1.4,.5,1)}
+.ichat.on .iout{opacity:1;transform:none}
+.iout .ic{width:34px;height:34px;border-radius:11px;background:#E7F7EE;color:#16A34A;display:grid;place-items:center;flex-shrink:0}
+.iout b{display:block;font-size:14.5px}.iout small{font-size:12.5px;color:var(--grey)}
+@media (max-width:980px){.iw{grid-template-columns:1fr}}
+@media (max-width:760px){.ind{margin:0 10px;padding:80px 16px;border-radius:30px}.ind h2{font-size:34px}.ind .ip{font-size:16px}.iw{margin-top:36px;gap:20px}.ich{padding:12px;font-size:14px;gap:10px}.ich .ic{width:30px;height:30px;border-radius:10px}.ichat{padding:18px;min-height:330px}}
+@media (prefers-reduced-motion:reduce){.ib,.iout{transition:none}.ich .pg{display:none}}
 /* ===== section 8: FAQ ===== */
 .faq{padding:150px 20px 150px;background:var(--bg)}
 .fqw{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:80px;align-items:start}
@@ -496,6 +500,48 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 @media (max-width:900px){.ftw{grid-template-columns:repeat(2,minmax(0,1fr))}.ftw>div:first-child{grid-column:span 2}}
 @media (max-width:760px){.ftr{padding:70px 18px 0}.fbot a{margin:0 16px 0 0}.fbot{flex-direction:column}}
 @media (prefers-reduced-motion:reduce){.cta .fl{animation:none}}
+
+/* ===== section: talk to Leo (voice demos) ===== */
+.talk{padding:150px 20px 150px;background:var(--bg)}
+.talk .hd{text-align:center;max-width:760px;margin:0 auto}
+.talk .eb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid rgba(26,29,35,.08);font-size:13px;font-weight:600;color:var(--grey)}
+.talk .eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.talk h2{margin-top:18px;font-size:54px;line-height:1.04;font-weight:500;letter-spacing:-.035em}
+.talk h2 span{background:linear-gradient(90deg,var(--amber),var(--orange) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.talk .tp{margin:16px auto 0;font-size:17px;line-height:1.55;color:var(--grey);max-width:520px}
+.tw{max-width:1100px;margin:56px auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:20px}
+.stagec{position:relative;border-radius:32px;background:#fff;border:1px solid rgba(26,29,35,.06);box-shadow:0 40px 90px -50px rgba(120,40,10,.45);padding:40px 32px 32px;display:flex;flex-direction:column;align-items:center;overflow:hidden;min-height:520px}
+.stagec:before{content:"";position:absolute;left:50%;top:40px;width:520px;height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,150,100,.22),transparent 72%)}
+.orbw{position:relative;width:240px;height:240px;margin-top:10px;display:grid;place-items:center}
+.orbw .rg{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(247,88,49,.25);opacity:0}
+.talk.speaking .orbw .rg{animation:orr 2s ease-out infinite}.orbw .r2{animation-delay:-1s!important}
+@keyframes orr{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.orb{position:relative;width:200px;height:200px;border-radius:50%;overflow:hidden;transform:scale(var(--s,1));transition:transform .12s ease-out,filter .4s;background:#F75831;box-shadow:0 40px 80px -30px rgba(247,88,49,.7)}
+.orb:before{content:"";position:absolute;inset:-25%;background:conic-gradient(from 0deg,#FFB547,#F75831,#E8406C,#C9A7F0,#FFD3A8,#FFB547);filter:blur(22px);animation:orbs 8s linear infinite}
+.orb:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),transparent 38%);box-shadow:inset 0 -24px 44px rgba(120,20,60,.35),inset 0 10px 30px rgba(255,255,255,.35)}
+@keyframes orbs{to{transform:rotate(360deg)}}
+.talk.them .orb{filter:saturate(.6) brightness(1.08)}
+.who2{margin-top:26px;font-size:13px;font-weight:700;color:var(--mute);letter-spacing:.02em;min-height:18px}
+.line{margin-top:10px;font-size:22px;line-height:1.35;font-weight:500;letter-spacing:-.01em;text-align:center;max-width:520px;min-height:90px;color:var(--ink)}
+.line em{font-style:normal;color:var(--mute)}
+.tbtns{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;position:relative}
+.tb1{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 24px;border-radius:99px;border:0;cursor:pointer;font:inherit;font-size:16px;font-weight:700;color:#fff;background:var(--ink);box-shadow:0 18px 40px -18px rgba(26,29,35,.7)}
+.tb1 .dot{width:8px;height:8px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.tb1:focus-visible,.dm:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.tnote{margin-top:12px;font-size:12.5px;color:var(--mute);text-align:center;min-height:16px}
+.demos{display:flex;flex-direction:column;gap:10px}
+.dm{position:relative;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:#fff;border:1px solid rgba(26,29,35,.06);cursor:pointer;text-align:left;font:inherit;color:var(--ink);overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.dm:hover{box-shadow:0 20px 40px -30px rgba(120,40,10,.5)}
+.dm .pb{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;background:#FFF1EC;color:var(--orange);transition:all .3s}
+.dm[aria-pressed=true]{border-color:rgba(247,88,49,.45);box-shadow:0 24px 50px -30px rgba(247,88,49,.6)}
+.dm[aria-pressed=true] .pb{background:var(--orange);color:#fff}
+.dm .pb .ps{display:none}.dm[aria-pressed=true] .pb .pl2{display:none}.dm[aria-pressed=true] .pb .ps{display:block}
+.dm b{display:block;font-size:16px;font-weight:600}.dm small{font-size:13px;color:var(--mute)}
+.dm .tg2{margin-left:auto;font-size:12px;font-weight:700;color:var(--grey);background:#F6F2EF;padding:5px 10px;border-radius:99px;white-space:nowrap}
+.dm .pr{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,var(--amber),var(--orange));transition:width .3s linear}
+@media (max-width:980px){.tw{grid-template-columns:1fr}}
+@media (max-width:760px){.talk{padding:90px 12px 100px}.talk h2{font-size:34px}.talk .tp{font-size:16px}.tw{margin-top:36px}.stagec{min-height:460px;padding:30px 18px 22px;border-radius:26px}.orbw{width:190px;height:190px}.orb{width:160px;height:160px}.line{font-size:18px;min-height:100px}.dm{padding:13px 14px;gap:12px}.dm .pb{width:40px;height:40px}.dm b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.orb:before,.orbw .rg{animation:none!important}.orb{transition:none}}
 @media (prefers-reduced-motion:reduce){.rise,.phone.rise,.card.rise{opacity:1;transform:none;transition:none}.float,.arc .glow,.c-call .av:after,.c-call .bars i{animation:none}}
 
 @media (max-width:1100px){.links{display:none}.c-call{left:calc(50% - 400px)}.c-score{left:calc(50% - 380px)}.c-visit{left:calc(50% + 170px)}.c-wa{left:calc(50% + 180px)}}
@@ -519,7 +565,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   <nav class="nav rise" aria-label="Main">
     <a class="brand" href="#top"><img src="../assets/leogix-sales-logo-sm.png" alt="">Leogix <span>Sales</span></a>
     <div class="links">
-      <a class="on" href="#top">Home</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#modes">AI Mode</a><a href="#faq">FAQ</a>
+      <a class="on" href="#top">Home</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#modes">RI Mode</a><a href="#faq">FAQ</a>
     </div>
     <div class="right"><a class="login" href="#">Log in</a><a class="demo" href="#demo">Book a demo</a></div>
   </nav>
@@ -527,7 +573,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   <div class="copy">
     <a class="eco rise" href="../v7/" style="transition-delay:.05s"><img src="../assets/leogix-mark.png" alt="">Part of the Leogix ecosystem<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3 7.5 6l-3 3"/></svg></a>
     <h1 class="rise" style="transition-delay:.12s">From first lead to final sale.<span class="l2">Leo <span class="g">runs it all.</span></span></h1>
-    <p class="sub rise" style="transition-delay:.2s">Leo manages every lead, call, WhatsApp chat, follow-up and site visit. Run it in AI&nbsp;Mode, or switch to Manual and stay in control.</p>
+    <p class="sub rise" style="transition-delay:.2s">Leo manages every lead, call, WhatsApp chat, follow-up and meeting, for any industry. Run it in RI&nbsp;Mode, or switch to Manual and stay in control.</p>
     <div class="acts rise" style="transition-delay:.28s">
       <a class="go" href="#demo">Get started <i><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></i></a>
       <button class="hear" id="hear" type="button" aria-pressed="false"><span class="pl"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.5v9l7-4.5z"/></svg></span><span id="hearTxt">Hear Leo on a call</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
@@ -548,7 +594,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 
     <div class="card c-call rise" style="transition-delay:.7s"><span class="av">RS</span><div><span class="k" style="color:var(--orange)">Following up</span><b>Rahul Sharma</b><small>Leo · Day 3 call</small></div><div class="live"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="t" id="timer">00:00</span></div></div>
 
-    <div class="card c-visit rise" style="transition-delay:.9s"><span class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><div><span class="k" style="color:#15803D">Site visit booked</span><b>Sat 11 Oct · 11:00 am</b><small>Shree Kunj Greens, Tower B</small></div></div>
+    <div class="card c-visit rise" style="transition-delay:.9s"><span class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><div><span class="k" style="color:#15803D">Meeting booked</span><b>Sat 11 Oct · 11:00 am</b><small>Rahul Sharma · Demo call</small></div></div>
 
     <div class="card c-wa rise" style="transition-delay:1.1s"><span class="av"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg></span><div><b>Brochure sent</b><small>on WhatsApp by Leo</small></div><span class="tick">✓✓</span></div>
 
@@ -561,26 +607,26 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 <section class="how" id="how">
   <div class="hd">
     <span class="eb">How it works</span>
-    <h2>One AI. <span class="d">The whole</span><br><span class="o">sales journey.</span></h2>
+    <h2>One RI. <span class="d">The whole</span><br><span class="o">sales journey.</span></h2>
   </div>
   <div class="bento" id="bento">
     <article class="bc pre">
       <div class="top"><span class="no">01</span><span class="tm">Capture</span></div>
       <h3>Capture<br>every lead</h3>
-      <p>Leads from your website, ads and walk-ins land in one place, organised and scored.</p>
+      <p>Leads from your website, ads, forms and calls land in one place, organised and scored.</p>
       <div class="art"><div class="conv">
         <svg viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="22" y2="160"><stop offset="0" stop-color="#FFB547"/><stop offset="1" stop-color="#F75831"/></linearGradient></defs>
           <path d="M58 22 C58 100 160 90 160 160"/><path class="hot" d="M160 22 C161 70 159 110 160 160"/><path d="M262 22 C262 100 160 90 160 160"/></svg>
         <span class="srcd" style="left:18%;top:11%"><i style="background:#3B82F6">W</i>Website</span>
         <span class="srcd" style="left:50%;top:11%"><i style="background:#1877F2">f</i>Ads</span>
         <span class="srcd" style="left:82%;top:11%"><i style="background:#F5A524">↘</i>Walk-in</span>
-        <div class="leadp"><span class="a">RS</span><span><b>Rahul Sharma</b><small>Shree Kunj Greens</small></span><span class="nw">New</span></div>
+        <div class="leadp"><span class="a">RS</span><span><b>Rahul Sharma</b><small>Website enquiry</small></span><span class="nw">New</span></div>
       </div></div>
     </article>
     <article class="bc loud pre">
       <div class="top"><span class="no">02</span><span class="tm">Engage</span></div>
       <h3>Engage<br>every buyer</h3>
-      <p>Leo calls, chats on WhatsApp and follows up until the buyer is ready to visit.</p>
+      <p>Leo calls, chats on WhatsApp and follows up until the buyer is ready to talk business.</p>
       <div class="art"><div class="voice">
         <div class="vbars" aria-hidden="true"><i style="--h:38%;animation-delay:-0.00s"></i><i style="--h:62%;animation-delay:-0.11s"></i><i style="--h:84%;animation-delay:-0.22s"></i><i style="--h:55%;animation-delay:-0.33s"></i><i style="--h:96%;animation-delay:-0.44s"></i><i style="--h:70%;animation-delay:-0.55s"></i><i style="--h:44%;animation-delay:-0.66s"></i><i style="--h:88%;animation-delay:-0.77s"></i><i style="--h:100%;animation-delay:-0.88s"></i><i style="--h:66%;animation-delay:-0.99s"></i><i style="--h:48%;animation-delay:-0.00s"></i><i style="--h:80%;animation-delay:-0.11s"></i><i style="--h:92%;animation-delay:-0.22s"></i><i style="--h:58%;animation-delay:-0.33s"></i><i style="--h:40%;animation-delay:-0.44s"></i><i style="--h:74%;animation-delay:-0.55s"></i><i style="--h:86%;animation-delay:-0.66s"></i><i style="--h:52%;animation-delay:-0.77s"></i><i style="--h:68%;animation-delay:-0.88s"></i><i style="--h:90%;animation-delay:-0.99s"></i><i style="--h:46%;animation-delay:-0.00s"></i><i style="--h:60%;animation-delay:-0.11s"></i></div>
         <div class="vrow"><span class="who"><span class="a">RS</span><span><b>Following up</b><small>Rahul Sharma</small></span></span><span class="t" id="howT">00:08</span></div>
@@ -589,11 +635,11 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
     <article class="bc pre">
       <div class="top"><span class="no">03</span><span class="tm">Close</span></div>
       <h3>Close<br>the deal</h3>
-      <p>Leo books the visit, briefs your team and tracks the lead all the way to the booking.</p>
+      <p>Leo books the meeting, briefs your team and tracks the deal all the way to the close.</p>
       <div class="art"><div class="ringw">
         <svg viewBox="0 0 150 150" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#FFB547"/><stop offset=".6" stop-color="#F75831"/><stop offset="1" stop-color="#E8406C"/></linearGradient></defs><circle class="bg" cx="75" cy="75" r="65"/><circle class="fg" cx="75" cy="75" r="65"/></svg>
         <span class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>
-        <div class="meta"><span class="chip">Visit <b>Sat, 11 am</b></span><span class="chip">Team <b>briefed</b></span><span class="chip">Booking <b>tracked</b></span></div>
+        <div class="meta"><span class="chip">Meeting <b>Sat, 11 am</b></span><span class="chip">Team <b>briefed</b></span><span class="chip">Deal <b>tracked</b></span></div>
       </div></div>
     </article>
   </div>
@@ -610,7 +656,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 <section class="wa" id="whatsapp" aria-label="Leo on WhatsApp">
  <div class="wpin"><div class="wwrap">
   <div class="wcopy">
-   <span class="eb">Leo on WhatsApp</span>
+   <span class="eb">Leo on WhatsApp · Real estate example</span>
    <h2>Leo answers on <span>WhatsApp</span>, too.</h2>
    <p class="sub">Leo answers questions, shares the brochure and books the visit, right inside the chat. Your team can take over anytime.</p>
    <ol class="wsteps" aria-live="polite">
@@ -632,13 +678,13 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 </section>
 <section class="mode" id="modes" aria-label="AI Mode or Manual">
   <div class="hd">
-    <span class="eb">AI Mode &amp; Manual</span>
-    <h2>AI Mode or Manual.<br><span>You choose.</span></h2>
+    <span class="eb">RI Mode &amp; Manual</span>
+    <h2>RI Mode or Manual.<br><span>You choose.</span></h2>
     <p class="ms">One switch in the top bar. Let Leo run your sales, or have your team lead while Leo assists.</p>
-    <div class="tog" role="group" aria-label="Mode"><span class="kn" id="kn"></span><button type="button" id="mAI" aria-pressed="true">AI Mode</button><button type="button" id="mMan" aria-pressed="false">Manual</button></div>
+    <div class="tog" role="group" aria-label="Mode"><span class="kn" id="kn"></span><button type="button" id="mAI" aria-pressed="true">RI Mode</button><button type="button" id="mMan" aria-pressed="false">Manual</button></div>
   </div>
   <div class="mcard">
-    <div class="mhd"><span class="a">RS</span><span><b>Rahul Sharma</b><small>Shree Kunj Greens · Website lead</small></span><span class="mbadge"><i></i><span id="mB">AI Mode</span></span></div>
+    <div class="mhd"><span class="a">RS</span><span><b>Rahul Sharma</b><small>Website lead · Demo request</small></span><span class="mbadge"><i></i><span id="mB">RI Mode</span></span></div>
     <ul class="mlist on" id="mL" aria-live="polite"></ul>
     <div class="mft"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg><span id="mF"></span></div>
   </div>
@@ -647,25 +693,25 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   <div class="hd"><span class="eb">Features</span><h2>Everything your sales team needs.<br><span>In one place.</span></h2></div>
   <div class="fgrid" id="fgrid">
     <article class="fc2 f-call pre">
-      <span class="ftag">AI calling</span>
+      <span class="ftag">RI calling</span>
       <h3>Calls that sound human</h3>
       <p>Leo calls in a natural voice, asks the right questions and logs every answer to the lead.</p>
       <div class="art">
         <div class="callart"><button class="playb" type="button" id="fPlay" aria-label="Hear Leo on a call"><svg width="22" height="22" viewBox="0 0 14 14" fill="#fff"><path d="M4 2.5v9l7-4.5z"/></svg></button><div class="cwave" aria-hidden="true"><i style="--h:40%;animation-delay:-0.00s"></i><i style="--h:70%;animation-delay:-0.17s"></i><i style="--h:95%;animation-delay:-0.34s"></i><i style="--h:60%;animation-delay:-0.51s"></i><i style="--h:85%;animation-delay:-0.68s"></i><i style="--h:50%;animation-delay:-0.85s"></i><i style="--h:100%;animation-delay:-1.02s"></i><i style="--h:65%;animation-delay:-1.19s"></i><i style="--h:80%;animation-delay:-0.06s"></i><i style="--h:35%;animation-delay:-0.23s"></i><i style="--h:55%;animation-delay:-0.40s"></i><i style="--h:75%;animation-delay:-0.57s"></i><i style="--h:45%;animation-delay:-0.74s"></i><i style="--h:90%;animation-delay:-0.91s"></i><i style="--h:30%;animation-delay:-1.08s"></i><i style="--h:60%;animation-delay:-1.25s"></i><i style="--h:40%;animation-delay:-0.12s"></i><i style="--h:70%;animation-delay:-0.29s"></i><i style="--h:50%;animation-delay:-0.46s"></i><i style="--h:35%;animation-delay:-0.63s"></i><i style="--h:60%;animation-delay:-0.80s"></i><i style="--h:45%;animation-delay:-0.97s"></i><i style="--h:30%;animation-delay:-1.14s"></i><i style="--h:50%;animation-delay:-0.01s"></i></div></div>
-        <div class="ctr"><span>Looking for <b>3 BHK</b></span><span>Budget <b>₹1.2–1.5 Cr</b></span><span>Visit <b>Sat, 11 am</b></span></div>
+        <div class="ctr"><span>Needs <b>20 seats</b></span><span>Timeline <b>this month</b></span><span>Meeting <b>Sat, 11 am</b></span></div>
       </div>
     </article>
     <article class="fc2 f-wa pre">
       <span class="ftag">WhatsApp inbox</span>
       <h3>Every chat, handled</h3>
-      <p>Leo replies, shares brochures and books visits on WhatsApp. Take over with one tap.</p>
+      <p>Leo replies, shares brochures and books meetings on WhatsApp. Take over with one tap.</p>
       <div class="art"><div class="wabox">
         <div class="wtop"><span class="lr">Leo is replying</span><span class="to">Take over</span></div>
-        <div class="bub"><small>RAHUL</small>Hi, I just saw your website for Shree Kunj Greens.</div>
-        <div class="bub me"><small>LEO</small>Hello Rahul ji! Are you looking at a 2 BHK or a 3 BHK?</div>
-        <div class="bub"><small>RAHUL</small>3 BHK in Tower B. Budget around 1.2 to 1.5 Cr.</div>
-        <div class="bub me"><small>LEO</small>Here's the brochure. Would Saturday 11 am work for a visit?<span class="doc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F75831" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Shree Kunj Greens.pdf</span></div>
-        <span class="booked">✓ Site visit booked · Sat, 11 am</span>
+        <div class="bub"><small>ANIKA</small>Hi, is the new SUV available for a test drive?</div>
+        <div class="bub me"><small>LEO</small>Hi Anika! Yes. Petrol or diesel, and manual or automatic?</div>
+        <div class="bub"><small>ANIKA</small>Petrol automatic. What’s the on-road price?</div>
+        <div class="bub me"><small>LEO</small>Here’s the price sheet. Would Saturday 11 am work for a test drive?<span class="doc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F75831" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>SUV price sheet.pdf</span></div>
+        <span class="booked">✓ Test drive booked · Sat, 11 am</span>
       </div></div>
     </article>
     <article class="fc2 f-camp pre">
@@ -675,7 +721,7 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
       <div class="art"><div class="ring2" style="position:relative">
         <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="fg2" x1="0" x2="1"><stop offset="0" stop-color="#FFB547"/><stop offset=".6" stop-color="#F75831"/><stop offset="1" stop-color="#E8406C"/></linearGradient></defs><circle class="bg" cx="60" cy="60" r="52"/><circle class="fg" cx="60" cy="60" r="52"/></svg>
         <div class="ct"><span><b id="cpN">0</b><small>called</small></span></div>
-        <div class="leg"><span><i style="background:#16A34A"></i>Interested<b>61</b></span><span><i style="background:var(--orange)"></i>Visits<b>18</b></span><span><i style="background:#D4CEC8"></i>Remaining<b>82</b></span></div>
+        <div class="leg"><span><i style="background:#16A34A"></i>Interested<b>61</b></span><span><i style="background:var(--orange)"></i>Meetings<b>18</b></span><span><i style="background:#D4CEC8"></i>Remaining<b>82</b></span></div>
       </div></div>
     </article>
     <article class="fc2 f-qa pre">
@@ -693,64 +739,67 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
       <span class="ftag">Coaching</span>
       <h3>Tips that make your team better</h3>
       <p>Leo learns from every call and coaches each person on what to improve.</p>
-      <div class="art"><div class="tip"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2"/></svg></span><span><small>Tip for this week</small><b>Share the carpet area and possession date early in the call.</b><span class="by"><span>P</span>For Pooja · from 12 calls</span></span></div></div>
+      <div class="art"><div class="tip"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2"/></svg></span><span><small>Tip for this week</small><b>Confirm the budget before you share options.</b><span class="by"><span>P</span>For Pooja · from 12 calls</span></span></div></div>
     </article>
     <article class="fc2 f-rep pre">
       <span class="ftag">Reports</span>
       <h3>See what's working</h3>
-      <p>Calls, visits and bookings by project, source and person.</p>
+      <p>Calls, meetings and deals by team, source and campaign.</p>
       <div class="art"><div class="rep">
-        <div class="big"><b id="rpN">0</b><small>site visits this month</small><br><span class="up">↑ 18% vs last month</span></div>
+        <div class="big"><b id="rpN">0</b><small>meetings booked this month</small><br><span class="up">↑ 18% vs last month</span></div>
         <div class="bars2" aria-hidden="true"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:100%"></i></div>
       </div></div>
     </article>
   </div>
   <p style="text-align:center;margin-top:18px;font-size:12.5px;color:var(--mute)">Sample data shown.</p>
 </section>
-<section class="fit" id="realestate" aria-label="Built for real estate">
-  <div class="fwrap">
-    <div>
-      <span class="eb">Built for real estate</span>
-      <h2>Leo speaks<br><span>real estate.</span></h2>
-      <p class="fp">Projects, towers, units, BHKs, budgets and site visits. Leo knows your inventory and sells from it, like your best salesperson would.</p>
-      <div class="fpts">
-        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></span><span><b>Projects &amp; inventory</b><small>Import your units. Leo reads them and knows what's available.</small></span></div>
-        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Site visits</b><small>Leo books visits and briefs your team before the buyer arrives.</small></span></div>
-        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><span><b>Brochures</b><small>The right project brochure, sent on WhatsApp at the right time.</small></span></div>
-        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 3.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><span><b>Buyer details</b><small>BHK, budget, location and who's visiting, saved on every lead.</small></span></div>
-      </div>
+<section class="talk" id="talk" aria-label="Talk to Leo">
+  <div class="hd"><span class="eb">Hear Leo</span><h2>Talk to Leo.<br><span>Hear Real Intelligence.</span></h2><p class="tp">Play a sample call from any industry, or start a live conversation with Leo.</p></div>
+  <div class="tw">
+    <div class="stagec">
+      <div class="orbw" aria-hidden="true"><span class="rg"></span><span class="rg r2"></span><div class="orb" id="orb"></div></div>
+      <div class="who2" id="tWho">Leo · Real Intelligence</div>
+      <p class="line" id="tLine" aria-live="polite"><em>Pick a sample call, or tap Talk to Leo.</em></p>
+      <div class="tbtns"><button type="button" class="tb1" id="tLive"><span class="dot"></span>Talk to Leo</button></div>
+      <p class="tnote" id="tNote"></p>
     </div>
-    <div class="inv" id="inv">
-      <div class="ihd"><span><b>Shree Kunj Greens · Tower B</b><small>72 units · 12 floors</small></span><span class="ai"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Read by Leo</span></div>
-      <div class="igrid" aria-hidden="true"><span class="fl">12</span><span class="u b" style="transition-delay:0.02s"></span><span class="u b" style="transition-delay:0.04s"></span><span class="u a" style="transition-delay:0.06s"></span><span class="u b" style="transition-delay:0.08s"></span><span class="u a" style="transition-delay:0.10s"></span><span class="u b" style="transition-delay:0.12s"></span><span class="fl">11</span><span class="u b" style="transition-delay:0.07s"></span><span class="u h" style="transition-delay:0.09s"></span><span class="u b" style="transition-delay:0.11s"></span><span class="u h" style="transition-delay:0.13s"></span><span class="u b" style="transition-delay:0.15s"></span><span class="u b" style="transition-delay:0.17s"></span><span class="fl">10</span><span class="u h" style="transition-delay:0.12s"></span><span class="u a" style="transition-delay:0.14s"></span><span class="u b" style="transition-delay:0.16s"></span><span class="u b" style="transition-delay:0.18s"></span><span class="u a" style="transition-delay:0.20s"></span><span class="u a" style="transition-delay:0.22s"></span><span class="fl">9</span><span class="u a" style="transition-delay:0.17s"></span><span class="u b" style="transition-delay:0.19s"></span><span class="u a" style="transition-delay:0.21s"></span><span class="u hl" id="uHL" style="transition-delay:0.23s"></span><span class="u b" style="transition-delay:0.25s"></span><span class="u a" style="transition-delay:0.27s"></span><span class="fl">8</span><span class="u b" style="transition-delay:0.22s"></span><span class="u b" style="transition-delay:0.24s"></span><span class="u b" style="transition-delay:0.26s"></span><span class="u b" style="transition-delay:0.28s"></span><span class="u a" style="transition-delay:0.30s"></span><span class="u b" style="transition-delay:0.32s"></span><span class="fl">7</span><span class="u a" style="transition-delay:0.27s"></span><span class="u a" style="transition-delay:0.29s"></span><span class="u b" style="transition-delay:0.31s"></span><span class="u a" style="transition-delay:0.33s"></span><span class="u b" style="transition-delay:0.35s"></span><span class="u b" style="transition-delay:0.37s"></span><span class="fl">6</span><span class="u b" style="transition-delay:0.32s"></span><span class="u a" style="transition-delay:0.34s"></span><span class="u h" style="transition-delay:0.36s"></span><span class="u b" style="transition-delay:0.38s"></span><span class="u a" style="transition-delay:0.40s"></span><span class="u h" style="transition-delay:0.42s"></span><span class="fl">5</span><span class="u b" style="transition-delay:0.37s"></span><span class="u a" style="transition-delay:0.39s"></span><span class="u a" style="transition-delay:0.41s"></span><span class="u b" style="transition-delay:0.43s"></span><span class="u a" style="transition-delay:0.45s"></span><span class="u a" style="transition-delay:0.47s"></span><span class="fl">4</span><span class="u a" style="transition-delay:0.42s"></span><span class="u a" style="transition-delay:0.44s"></span><span class="u b" style="transition-delay:0.46s"></span><span class="u a" style="transition-delay:0.48s"></span><span class="u b" style="transition-delay:0.50s"></span><span class="u b" style="transition-delay:0.52s"></span><span class="fl">3</span><span class="u a" style="transition-delay:0.47s"></span><span class="u b" style="transition-delay:0.49s"></span><span class="u h" style="transition-delay:0.51s"></span><span class="u b" style="transition-delay:0.53s"></span><span class="u a" style="transition-delay:0.55s"></span><span class="u a" style="transition-delay:0.57s"></span><span class="fl">2</span><span class="u a" style="transition-delay:0.52s"></span><span class="u a" style="transition-delay:0.54s"></span><span class="u b" style="transition-delay:0.56s"></span><span class="u a" style="transition-delay:0.58s"></span><span class="u a" style="transition-delay:0.60s"></span><span class="u a" style="transition-delay:0.62s"></span><span class="fl">1</span><span class="u h" style="transition-delay:0.57s"></span><span class="u a" style="transition-delay:0.59s"></span><span class="u a" style="transition-delay:0.61s"></span><span class="u h" style="transition-delay:0.63s"></span><span class="u a" style="transition-delay:0.65s"></span><span class="u b" style="transition-delay:0.67s"></span></div>
-      <div class="pop" id="uPop"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Unit 904 · 3 BHK · Booked</b><small>Rahul Sharma · via Leo</small></span></div>
-      <div class="ileg"><span><i style="background:rgba(22,163,74,.7)"></i>Available</span><span><i style="background:rgba(255,181,71,.75)"></i>On hold</span><span><i style="background:rgba(247,88,49,.85)"></i>Booked</span></div>
+    <div class="demos" role="group" aria-label="Sample calls"><button type="button" class="dm" data-i="0" aria-pressed="false"><span class="pb"><svg class="pl2" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.5v9l7-4.5z"/></svg><svg class="ps" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><rect x="3.5" y="3" width="2.4" height="8" rx="1"/><rect x="8.1" y="3" width="2.4" height="8" rx="1"/></svg></span><span><b>Follow-up call</b><small>Sample call · 0:24</small></span><span class="tg2">Real estate</span><span class="pr"></span></button><button type="button" class="dm" data-i="1" aria-pressed="false"><span class="pb"><svg class="pl2" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.5v9l7-4.5z"/></svg><svg class="ps" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><rect x="3.5" y="3" width="2.4" height="8" rx="1"/><rect x="8.1" y="3" width="2.4" height="8" rx="1"/></svg></span><span><b>Admission enquiry</b><small>Sample call · 0:20</small></span><span class="tg2">Education</span><span class="pr"></span></button><button type="button" class="dm" data-i="2" aria-pressed="false"><span class="pb"><svg class="pl2" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.5v9l7-4.5z"/></svg><svg class="ps" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><rect x="3.5" y="3" width="2.4" height="8" rx="1"/><rect x="8.1" y="3" width="2.4" height="8" rx="1"/></svg></span><span><b>Renewal call</b><small>Sample call · 0:22</small></span><span class="tg2">Insurance</span><span class="pr"></span></button><button type="button" class="dm" data-i="3" aria-pressed="false"><span class="pb"><svg class="pl2" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.5v9l7-4.5z"/></svg><svg class="ps" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><rect x="3.5" y="3" width="2.4" height="8" rx="1"/><rect x="8.1" y="3" width="2.4" height="8" rx="1"/></svg></span><span><b>Test drive booking</b><small>Sample call · 0:18</small></span><span class="tg2">Automotive</span><span class="pr"></span></button><button type="button" class="dm" data-i="4" aria-pressed="false"><span class="pb"><svg class="pl2" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><path d="M4 2.5v9l7-4.5z"/></svg><svg class="ps" width="16" height="16" viewBox="0 0 14 14" fill="currentColor"><rect x="3.5" y="3" width="2.4" height="8" rx="1"/><rect x="8.1" y="3" width="2.4" height="8" rx="1"/></svg></span><span><b>Appointment booking</b><small>Sample call · 0:17</small></span><span class="tg2">Healthcare</span><span class="pr"></span></button></div>
+  </div>
+</section>
+<section class="ind" id="industries" aria-label="For every industry">
+  <div class="hd"><span class="eb">For every industry</span><h2>One Leo.<br><span>Every industry.</span></h2><p class="ip">If your team sells over calls and WhatsApp, Leo can run it. Pick an industry to see Leo at work.</p></div>
+  <div class="iw">
+    <div class="ichips" role="group" aria-label="Industries"><button type="button" class="ich" data-i="0" aria-pressed="true"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M10 21v-5h4v5"/></svg></span>Real estate<span class="pg"></span></button><button type="button" class="ich" data-i="1" aria-pressed="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Education<span class="pg"></span></button><button type="button" class="ich" data-i="2" aria-pressed="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></span>Insurance<span class="pg"></span></button><button type="button" class="ich" data-i="3" aria-pressed="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16l1.5-5A2 2 0 0 1 8.4 9.5h7.2a2 2 0 0 1 1.9 1.5L19 16"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></svg></span>Automotive<span class="pg"></span></button><button type="button" class="ich" data-i="4" aria-pressed="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.4 4.3 4 7.6 4c1.9 0 3.4 1 4.4 2.4C13 5 14.5 4 16.4 4c3.3 0 6 3.4 4.6 7.5-2 5-9 9.5-9 9.5z"/></svg></span>Healthcare<span class="pg"></span></button><button type="button" class="ich" data-i="5" aria-pressed="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10V20M19 10V20M9 10v10M15 10v10M3 20h18M12 3l9 5H3z"/></svg></span>Finance<span class="pg"></span></button><button type="button" class="ich" data-i="6" aria-pressed="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-8-6 12-3-5z"/><path d="M13 15l-3 5"/></svg></span>Travel<span class="pg"></span></button><button type="button" class="ich" data-i="7" aria-pressed="false"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>Software<span class="pg"></span></button></div>
+    <div class="ichat" id="ichat" aria-live="polite">
+      <div class="ichd"><span class="a" id="iA">RS</span><span><b id="iN">Rahul Sharma</b><small id="iS">Website enquiry</small></span><span class="tg" id="iT">Real estate</span></div>
+      <div class="imsgs"><div class="ib them"><small id="iW">RAHUL</small><span id="iQ"></span></div><div class="ib leo"><small>LEO</small><span id="iR"></span></div></div>
+      <div class="iout"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b id="iO"></b><small id="iD"></small></span></div>
     </div>
   </div>
 </section>
 <section class="faq" id="faq" aria-label="Frequently asked questions">
   <div class="fqw">
     <div class="fqside"><span class="eb">FAQ</span><h2>Questions,<br><span>answered.</span></h2><p class="fl2">Can’t find what you’re looking for? <a href="#demo">Book a demo</a> and we’ll walk you through it.</p></div>
-    <div class="qs"><details class="q" open><summary>What is Leo?<i aria-hidden="true"></i></summary><p class="ans">Leo is the AI inside Leogix Sales. It handles your sales from first lead to final sale: calling buyers, chatting on WhatsApp, following up, booking site visits and keeping every lead up to date.</p></details><details class="q"><summary>What’s the difference between AI Mode and Manual?<i aria-hidden="true"></i></summary><p class="ans">In AI Mode, Leo does the work: calls, follow-ups, visits and updates. In Manual, your team works the leads and Leo assists with call summaries, QA scores and coaching. Nothing happens automatically until you switch back. You can switch anytime from the top bar.</p></details><details class="q"><summary>Can my team take over from Leo?<i aria-hidden="true"></i></summary><p class="ans">Yes. Your team can take over any lead, call or WhatsApp chat with one tap, and hand it back whenever they like.</p></details><details class="q"><summary>Where do my leads come from?<i aria-hidden="true"></i></summary><p class="ans">From your website, ads, forms and walk-ins. Every form response is added to your leads automatically, so nothing slips through.</p></details><details class="q"><summary>Does Leo know my projects and inventory?<i aria-hidden="true"></i></summary><p class="ans">Yes. Add your projects and import your inventory. Leo reads your units and uses them to answer buyers, share the right brochure and book visits.</p></details><details class="q"><summary>Can I see what Leo said on a call?<i aria-hidden="true"></i></summary><p class="ans">Every call has a recording, a transcript, an AI summary and a QA score, all saved on the lead.</p></details><details class="q"><summary>How do I get started?<i aria-hidden="true"></i></summary><p class="ans">Book a demo and the Leogix team will set up your projects, connect your lead sources and walk your team through it.</p></details></div>
+    <div class="qs"><details class="q" open><summary>What is Leo?<i aria-hidden="true"></i></summary><p class="ans">Leo is the Real Intelligence (RI) inside Leogix Sales. It handles your sales from first lead to final sale: calling buyers, chatting on WhatsApp, following up, booking meetings and keeping every lead up to date.</p></details><details class="q"><summary>What’s the difference between RI Mode and Manual?<i aria-hidden="true"></i></summary><p class="ans">In RI Mode, Leo does the work: calls, follow-ups, meetings and updates. In Manual, your team works the leads and Leo assists with call summaries, QA scores and coaching. Nothing happens automatically until you switch back. You can switch anytime from the top bar.</p></details><details class="q"><summary>Can my team take over from Leo?<i aria-hidden="true"></i></summary><p class="ans">Yes. Your team can take over any lead, call or WhatsApp chat with one tap, and hand it back whenever they like.</p></details><details class="q"><summary>Where do my leads come from?<i aria-hidden="true"></i></summary><p class="ans">From your website, ads, forms and walk-ins. Every form response is added to your leads automatically, so nothing slips through.</p></details><details class="q"><summary>Does Leo work for my industry?<i aria-hidden="true"></i></summary><p class="ans">Yes. Leo works for any team that sells over calls and WhatsApp: real estate, education, insurance, automotive, healthcare, finance, travel, software and more. Add your products and details, and Leo uses them to answer buyers and book meetings.</p></details><details class="q"><summary>Can I see what Leo said on a call?<i aria-hidden="true"></i></summary><p class="ans">Every call has a recording, a transcript, an RI summary and a QA score, all saved on the lead.</p></details><details class="q"><summary>How do I get started?<i aria-hidden="true"></i></summary><p class="ans">Book a demo and the Leogix team will set up your account, connect your lead sources and walk your team through it.</p></details></div>
   </div>
 </section>
 <section class="cta" id="demo" aria-label="Book a demo">
   <span class="ring" aria-hidden="true"></span><span class="ring r2" aria-hidden="true"></span>
-  <div class="fl f1" aria-hidden="true"><span class="ic" style="background:#E7F7EE;color:#16A34A"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><span><b>Site visit booked</b><small>Sat 11 Oct · 11:00 am</small></span></div>
+  <div class="fl f1" aria-hidden="true"><span class="ic" style="background:#E7F7EE;color:#16A34A"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></svg></span><span><b>Meeting booked</b><small>Sat 11 Oct · 11:00 am</small></span></div>
   <div class="fl f2" aria-hidden="true"><span class="ic" style="background:#FFF1EC;color:#F75831"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><span><b>Brochure sent ✓✓</b><small>on WhatsApp by Leo</small></span></div>
   <div class="fl f3" aria-hidden="true"><span class="ic" style="background:#F1ECFB;color:#7C5BD6"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b>Follow-up done</b><small>Rahul replied</small></span></div>
-  <div class="fl f4" aria-hidden="true"><span class="ic" style="background:#E7F7EE;color:#16A34A"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="m9 13 2 2 4-4"/></svg></span><span><b>Unit 904 booked</b><small>Tower B · 3 BHK</small></span></div>
-  <span class="mt" aria-hidden="true"><span>AI Mode</span><span>Manual</span></span>
+  <div class="fl f4" aria-hidden="true"><span class="ic" style="background:#E7F7EE;color:#16A34A"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="m9 13 2 2 4-4"/></svg></span><span><b>Deal won</b><small>Rahul Sharma · Website lead</small></span></div>
+  <span class="mt" aria-hidden="true"><span>RI Mode</span><span>Manual</span></span>
   <h2>Let Leo run your sales.</h2>
-  <p>From first lead to final sale. Book a demo and see Leo work on your own projects.</p>
+  <p>From first lead to final sale, in any industry. Book a demo and see Leo work with your own leads.</p>
   <div class="btns"><a class="b1" href="#demo">Book a demo <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"/></svg></a><a class="b2" href="#">Log in</a></div>
 </section>
 <footer class="ftr">
   <div class="ftw">
     <div><a class="brand" href="#top"><img src="../assets/leogix-sales-logo-sm.png" alt="">Leogix <span>Sales</span></a>
-      <p class="tl">The AI that runs real estate sales, from first lead to final sale.</p>
+      <p class="tl">Real Intelligence that runs your sales, from first lead to final sale.</p>
       <a class="eco2" href="../v7/"><img src="../assets/leogix-mark.png" alt="">Part of the Leogix ecosystem</a></div>
-    <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#whatsapp">WhatsApp</a></li><li><a href="#modes">AI Mode &amp; Manual</a></li><li><a href="#features">Features</a></li><li><a href="#realestate">For real estate</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="#how">How it works</a></li><li><a href="#whatsapp">WhatsApp</a></li><li><a href="#modes">RI Mode &amp; Manual</a></li><li><a href="#features">Features</a></li><li><a href="#industries">Industries</a></li><li><a href="#talk">Talk to Leo</a></li></ul></div>
     <div><h4>Leogix</h4><ul><li><a href="../v7/">Leogix</a></li><li><a href="https://ask.leogix.com">Leogix Ask</a></li><li><a href="#" aria-disabled="true">Leogix Support</a><span class="soon">Soon</span></li></ul></div>
     <div><h4>Get started</h4><ul><li><a href="#demo">Book a demo</a></li><li><a href="#">Log in</a></li><li><a href="#faq">FAQ</a></li></ul></div>
   </div>
@@ -771,12 +820,8 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   // subtle parallax
   const stage=document.getElementById('stage'),phone=document.getElementById('phone'),cards=[...stage.querySelectorAll('.card')];
   if(!reduce&&matchMedia('(pointer:fine)').matches){addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;phone.style.translate=`${x*-10}px ${y*-6}px`;cards.forEach((c,i)=>{const d=(i%2?1:-1)*(14+i*4);c.style.translate=`${x*d}px ${y*d*.6}px`})})}
-  // hear Leo (stand-in voice until the real call recording is added)
-  const btn=document.getElementById('hear'),txt=document.getElementById('hearTxt');let live=false;
-  const line="Hello Rahul ji, this is Leo from Sky Rise. Thanks for your interest in Shree Kunj Greens. Are you looking at a two or a three B H K?";
-  function stop(){live=false;btn.classList.remove('live');btn.setAttribute('aria-pressed','false');txt.textContent='Hear Leo on a call';if('speechSynthesis'in window)speechSynthesis.cancel()}
-  btn.addEventListener('click',()=>{if(live)return stop();live=true;btn.classList.add('live');btn.setAttribute('aria-pressed','true');txt.textContent='Stop';
-    if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(line);u.rate=1;u.pitch=1;u.onend=stop;speechSynthesis.speak(u)}else setTimeout(stop,4000)});
+  // hear Leo: jump to the Talk to Leo section and play the first demo
+  document.getElementById('hear').addEventListener('click',()=>{const t=document.getElementById('talk');t.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>window.leoDemo&&window.leoDemo(0),700)});
 })();
 
 
@@ -804,17 +849,17 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 // ===== section 4: pills slide in once =====
 (()=>{const k=document.getElementById('kin');const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){k.classList.add('on');io.disconnect()}},{threshold:.35});io.observe(k)})();
 
-// ===== section 5: AI Mode / Manual switch =====
+// ===== section 5: RI Mode / Manual switch =====
 (()=>{
   const sec=document.getElementById('modes'),L=document.getElementById('mL'),F=document.getElementById('mF'),B=document.getElementById('mB'),kn=document.getElementById('kn'),bA=document.getElementById('mAI'),bM=document.getElementById('mMan');
-  const D={ai:{rows:[['ai','Leo called Rahul and qualified him','3 BHK · budget ₹1.2–1.5 Cr','Done','g'],['ai','Leo sent the brochure on WhatsApp','Shree Kunj Greens brochure','Read ✓✓','g'],['ai','Leo followed up on day 3','Answered his questions on price','Replied','g'],['ai','Leo booked the site visit','Saturday, 11:00 am','Booked','o'],['ai','Leo briefed Pooja before the visit','Wants 3 BHK, coming with his wife','Sent','g']],
-      foot:'Leo does the work. Your team can take over any lead, anytime.',badge:'AI Mode'},
-    man:{rows:[['p','Pooja called Rahul','Sales executive','Called',''],['ai','Leo wrote the call summary','3 BHK · budget ₹1.2–1.5 Cr','Leo assists','o'],['ai','Leo scored the call','Call QA: 84 out of 100','Leo assists','o'],['p','Pooja sent the brochure on WhatsApp','Shree Kunj Greens brochure','Sent',''],['p','Pooja booked the site visit','Saturday, 11:00 am','Booked','g']],
-      foot:'Your team leads. Nothing happens automatically until you switch to AI Mode.',badge:'Manual'}};
+  const D={ai:{rows:[['ai','Leo called Rahul and qualified him','Needs, budget and timeline confirmed','Done','g'],['ai','Leo sent the brochure on WhatsApp','Product brochure and price list','Read ✓✓','g'],['ai','Leo followed up on day 3','Answered his questions on price','Replied','g'],['ai','Leo booked the meeting','Saturday, 11:00 am','Booked','o'],['ai','Leo briefed Pooja before the meeting','What Rahul needs and his budget','Sent','g']],
+      foot:'Leo does the work. Your team can take over any lead, anytime.',badge:'RI Mode'},
+    man:{rows:[['p','Pooja called Rahul','Sales executive','Called',''],['ai','Leo wrote the call summary','Needs, budget and next step','Leo assists','o'],['ai','Leo scored the call','Call QA: 84 out of 100','Leo assists','o'],['p','Pooja sent the brochure on WhatsApp','Product brochure and price list','Sent',''],['p','Pooja booked the meeting','Saturday, 11:00 am','Booked','g']],
+      foot:'Your team leads. Nothing happens automatically until you switch to RI Mode.',badge:'Manual'}};
   let cur='',auto=true,t;
   function knob(){const b=cur==='ai'?bA:bM;kn.style.left=b.offsetLeft+'px';kn.style.width=b.offsetWidth+'px'}
   function set(m){if(m===cur)return;cur=m;sec.classList.toggle('man',m==='man');bA.setAttribute('aria-pressed',m==='ai');bM.setAttribute('aria-pressed',m==='man');knob();
-    L.classList.remove('on');setTimeout(()=>{L.innerHTML=D[m].rows.map(r=>`<li><span class="who ${r[0]}">${r[0]==='ai'?'AI':'P'}</span><span class="tx"><b>${r[1]}</b><small>${r[2]}</small></span><span class="st ${r[4]}">${r[3]}</span></li>`).join('');F.textContent=D[m].foot;B.textContent=D[m].badge;requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('on')))},cur&&L.children.length?220:0)}
+    L.classList.remove('on');setTimeout(()=>{L.innerHTML=D[m].rows.map(r=>`<li><span class="who ${r[0]}">${r[0]==='ai'?'RI':'P'}</span><span class="tx"><b>${r[1]}</b><small>${r[2]}</small></span><span class="st ${r[4]}">${r[3]}</span></li>`).join('');F.textContent=D[m].foot;B.textContent=D[m].badge;requestAnimationFrame(()=>requestAnimationFrame(()=>L.classList.add('on')))},cur&&L.children.length?220:0)}
   bA.addEventListener('click',()=>{auto=false;set('ai')});bM.addEventListener('click',()=>{auto=false;set('man')});
   addEventListener('resize',knob);set('ai');
   const io=new IntersectionObserver(e=>{clearInterval(t);if(e[0].isIntersecting)t=setInterval(()=>{if(auto)set(cur==='ai'?'man':'ai')},5000)},{threshold:.4});io.observe(sec);
@@ -828,14 +873,42 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const c=e.target;c.classList.remove('pre');setTimeout(()=>{c.classList.add('on');
     if(c.classList.contains('f-camp'))count(document.getElementById('cpN'),248);if(c.classList.contains('f-rep'))count(document.getElementById('rpN'),32)},300);io.unobserve(c)}),{threshold:.25});
   cards.forEach(c=>io.observe(c));
-  const fp=document.getElementById('fPlay'),hear=document.getElementById('hear');if(fp&&hear)fp.addEventListener('click',()=>hear.click());
+  const fp=document.getElementById('fPlay');if(fp)fp.addEventListener('click',()=>window.leoDemo&&window.leoDemo(0));
 })();
 
-// ===== section 7: inventory fills in, then a unit gets booked =====
-(()=>{const inv=document.getElementById('inv'),hl=document.getElementById('uHL'),pop=document.getElementById('uPop');
-  function place(){const r=hl.getBoundingClientRect(),b=inv.getBoundingClientRect();let x=r.left-b.left+r.width/2-pop.offsetWidth/2;x=Math.max(10,Math.min(x,b.width-pop.offsetWidth-10));pop.style.left=x+'px';pop.style.top=(r.top-b.top-pop.offsetHeight-12)+'px'}
-  place();addEventListener('resize',place);
-  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){place();inv.classList.add('on');io.disconnect()}},{threshold:.35});io.observe(inv)})();
+
+
+// ===== talk to Leo: sample calls (browser voice stand-in until real recordings are added) =====
+(()=>{const D=[["Real estate", "Follow-up call", [["L", "Hi Rahul, this is Leo from Sky Rise. You asked about our 3 BHK homes. Is now a good time?"], ["C", "Yes, go ahead."], ["L", "Great. What budget do you have in mind?"], ["C", "Around one and a half crore."], ["L", "Tower B fits well. Would Saturday at 11 work for a site visit?"], ["C", "Saturday works."]]], ["Education", "Admission enquiry", [["L", "Hi Meera, Leo here from the admissions team. You asked about the weekend MBA."], ["C", "Yes. What are the fees?"], ["L", "I've just sent the fee sheet on WhatsApp. Would you like a counselling call on Friday at 5?"], ["C", "Friday at 5 is perfect."]]], ["Insurance", "Renewal call", [["L", "Hello Arjun, this is Leo. Your health policy renews next month. Can I help you compare options?"], ["C", "Sure, I want better cover."], ["L", "I found three plans with higher cover. Shall I call you at 6 today to go through them?"], ["C", "Six works."]]], ["Automotive", "Test drive booking", [["L", "Hi Anika, Leo from the showroom. You asked about the new SUV."], ["C", "Yes, can I test drive it?"], ["L", "Of course. Petrol automatic, right? Would Saturday at 11 work?"], ["C", "Yes, book it."]]], ["Healthcare", "Appointment booking", [["L", "Hello Mr Rao, this is Leo from the clinic. You wanted a dental check-up this week."], ["C", "Yes. Any slots?"], ["L", "Doctor Shah is free on Tuesday at 10. Shall I book it?"], ["C", "Please do."]]]];
+  const sec=document.getElementById('talk'),orb=document.getElementById('orb'),who=document.getElementById('tWho'),line=document.getElementById('tLine'),note=document.getElementById('tNote'),btns=[...sec.querySelectorAll('.dm')];
+  const synth='speechSynthesis' in window?speechSynthesis:null;let cur=-1,tok=0,pulse;
+  function voices(){const v=synth?synth.getVoices().filter(x=>/^en/i.test(x.lang)):[];const f=v.find(x=>/IN/i.test(x.lang))||v.find(x=>/female|samantha|zira|google uk english female/i.test(x.name))||v[0];const m=v.find(x=>x!==f&&/male|daniel|david|alex|google uk english male/i.test(x.name))||v.find(x=>x!==f)||f;return [f,m]}
+  function setPulse(on){clearInterval(pulse);if(on)pulse=setInterval(()=>orb.style.setProperty('--s',(1+Math.random()*.09).toFixed(3)),120);else orb.style.setProperty('--s',1)}
+  function stop(){tok++;if(synth)synth.cancel();setPulse(false);sec.classList.remove('speaking','them');btns.forEach(b=>{b.setAttribute('aria-pressed','false');b.querySelector('.pr').style.width='0'});cur=-1}
+  function play(i){stop();cur=i;const my=tok,d=D[i],b=btns[i],[vl,vc]=voices();b.setAttribute('aria-pressed','true');note.textContent='';
+    let n=0;const L=d[2];
+    const next=()=>{if(my!==tok)return;if(n>=L.length){stop();line.innerHTML='<em>Call ended. Pick another sample, or tap Talk to Leo.</em>';who.textContent='Leo · Real Intelligence';return}
+      const [sp,tx]=L[n];const isL=sp==='L';who.textContent=isL?'Leo':(d[0]+' · Customer');line.textContent=tx;sec.classList.add('speaking');sec.classList.toggle('them',!isL);setPulse(true);b.querySelector('.pr').style.width=((n+1)/L.length*100)+'%';
+      const done=()=>{if(my!==tok)return;setPulse(false);n++;setTimeout(next,350)};
+      let fired=false;const once=()=>{if(fired)return;fired=true;done()};setTimeout(once,tx.length*90+2500);if(synth){const u=new SpeechSynthesisUtterance(tx);if(isL&&vl)u.voice=vl;if(!isL&&vc)u.voice=vc;u.pitch=isL?1.05:.9;u.rate=1.02;u.onend=once;u.onerror=once;synth.speak(u)}else setTimeout(once,Math.max(1600,tx.length*55))};
+    next()}
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{cur===i?(stop(),line.innerHTML='<em>Pick a sample call, or tap Talk to Leo.</em>',who.textContent='Leo · Real Intelligence'):play(i)}));
+  document.getElementById('tLive').addEventListener('click',()=>{stop();who.textContent='Leo · Real Intelligence';line.innerHTML='<em>Live conversation goes here.</em>';note.textContent='Live calling connects to Leo’s voice agent at launch. Try a sample call for now.'});
+  if(synth)synth.onvoiceschanged=()=>{};
+  window.leoDemo=i=>play(i);
+})();
+// ===== section 7: industry switcher =====
+(()=>{const D=[["Real estate", "RS", "Rahul Sharma", "Website enquiry", "I'm looking for a 3 BHK under 1.5 Cr.", "Tower B fits your budget. Would Saturday 11 am work for a site visit?", "Site visit booked", "Sat, 11:00 am"], ["Education", "MK", "Meera Kapoor", "Course enquiry", "What are the fees for the weekend MBA?", "I've sent you the fee sheet. Shall I book a counselling call for Friday at 5 pm?", "Counselling call booked", "Fri, 5:00 pm"], ["Insurance", "AM", "Arjun Mehta", "Renewal due", "My health policy renews next month.", "I can compare three renewal options for you. Shall I call you at 6 pm today?", "Renewal call booked", "Today, 6:00 pm"], ["Automotive", "AS", "Anika Shah", "Test drive request", "Is the new SUV available for a test drive?", "Yes! Would Saturday 11 am at our nearest showroom work for you?", "Test drive booked", "Sat, 11:00 am"], ["Healthcare", "VR", "Vikram Rao", "New patient", "I need a dental check-up this week.", "Dr Shah has a slot on Tuesday at 10 am. Shall I book it for you?", "Appointment booked", "Tue, 10:00 am"], ["Finance", "KS", "Kabir Singh", "Loan enquiry", "What rate can I get on a personal loan?", "Let me check what you qualify for. Can I ask three quick questions?", "Application started", "Eligibility checked"], ["Travel", "SA", "Sara Ali", "Holiday enquiry", "Looking for a 5-day Bali trip in March.", "Here are two packages that fit. Want me to hold the first one for you?", "Package on hold", "Valid for 48 hours"], ["Software", "PN", "Priya Nair", "Demo request", "Can your tool handle 20 sales reps?", "Easily. Shall I book a demo with our team for Thursday at 3 pm?", "Demo booked", "Thu, 3:00 pm"]];
+  const sec=document.getElementById('industries'),chat=document.getElementById('ichat'),btns=[...sec.querySelectorAll('.ich')],$=id=>document.getElementById(id);
+  let cur=-1,auto=true,t,vis=false;
+  function set(i){cur=i;btns.forEach((b,j)=>{b.setAttribute('aria-pressed',j===i);const pg=b.querySelector('.pg');pg.style.animation='none';pg.offsetWidth;pg.style.animation=''});
+    chat.classList.remove('on');setTimeout(()=>{const d=D[i];$('iT').textContent=d[0];$('iA').textContent=d[1];$('iN').textContent=d[2];$('iS').textContent=d[3];$('iW').textContent=d[2].split(' ')[0].toUpperCase();$('iQ').textContent=d[4];$('iR').textContent=d[5];$('iO').textContent=d[6];$('iD').textContent=d[7];
+      requestAnimationFrame(()=>requestAnimationFrame(()=>chat.classList.add('on')))},180)}
+  function loop(){clearInterval(t);if(auto&&vis)t=setInterval(()=>set((cur+1)%D.length),5000)}
+  btns.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;sec.classList.add('stop');clearInterval(t);set(i)}));
+  set(0);
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;loop()},{threshold:.3}).observe(sec);
+})();
 // ===== section 8: one FAQ open at a time =====
 (()=>{const qs=[...document.querySelectorAll('.faq .q')];qs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)qs.forEach(o=>{if(o!==d)o.open=false})}))})();
 </script>
