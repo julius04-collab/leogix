@@ -391,6 +391,65 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
 @media (max-width:760px){.feat{padding:20px 12px 100px}.feat h2{font-size:34px}.fgrid{grid-template-columns:1fr;margin-top:36px;gap:12px}.f-call,.f-wa,.f-camp,.f-qa,.f-coach,.f-rep{grid-column:auto}.fc2{padding:22px;border-radius:24px;min-height:300px}.fc2 h3{font-size:21px}
   .rep{flex-direction:column;align-items:stretch;gap:14px}.bars2{height:90px}.playb{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){.fc2,.fc2 *{transition:none!important;animation:none!important}.fc2.pre{opacity:1;transform:none}}
+
+/* ===== section 7: built for real estate (dark) ===== */
+.fit{position:relative;margin:0 16px;padding:110px 40px;border-radius:40px;background:#100E15;color:#fff;overflow:hidden;isolation:isolate}
+.fit:before{content:"";position:absolute;right:-200px;top:-200px;width:900px;height:700px;background:radial-gradient(closest-side,rgba(247,88,49,.26),rgba(255,181,71,.08) 55%,transparent 75%);z-index:-1}
+.fwrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:60px;align-items:center}
+.fit .eb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);font-size:13px;font-weight:600;color:rgba(255,255,255,.7)}
+.fit .eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.fit h2{margin-top:18px;font-size:54px;line-height:1.04;font-weight:500;letter-spacing:-.035em}
+.fit h2 span{color:var(--orange)}
+.fit .fp{margin-top:16px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.6);max-width:460px}
+.fpts{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px}
+.fpt{display:flex;gap:12px;padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.fpt .ic{width:36px;height:36px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;background:rgba(247,88,49,.14);color:#FF8A65}
+.fpt b{display:block;font-size:15px;font-weight:600}.fpt small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:rgba(255,255,255,.55)}
+.inv{border-radius:28px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);position:relative}
+.ihd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ihd b{font-size:17px;font-weight:600}.ihd small{display:block;font-size:13px;color:rgba(255,255,255,.5);margin-top:2px}
+.ihd .ai{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(247,88,49,.15);color:#FF9B7A;white-space:nowrap}
+.igrid{margin-top:20px;display:grid;grid-template-columns:34px repeat(6,minmax(0,1fr));gap:6px;align-items:center}
+.igrid .fl{font-size:11px;font-weight:700;color:rgba(255,255,255,.35);text-align:right;padding-right:4px}
+.u{height:26px;border-radius:7px;background:rgba(255,255,255,.06);transform:scale(.6);opacity:0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .4s,background .4s}
+.on .u{transform:none;opacity:1}
+.on .u.a{background:rgba(22,163,74,.55)}.on .u.b{background:rgba(247,88,49,.75)}.on .u.h{background:rgba(255,181,71,.6)}
+.u.hl{position:relative;z-index:2}
+.on .u.hl{background:rgba(22,163,74,.55);animation:hlb .1s 2.2s forwards}
+@keyframes hlb{to{background:#F75831;box-shadow:0 0 0 3px #fff,0 0 24px rgba(247,88,49,.9)}}
+.pop{position:absolute;z-index:3;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 50px -20px rgba(0,0,0,.7);white-space:nowrap;opacity:0;transform:translateY(8px) scale(.96);transition:all .5s 2.4s cubic-bezier(.3,1.4,.5,1)}
+.on .pop{opacity:1;transform:none}
+.pop .ic{width:32px;height:32px;border-radius:10px;background:var(--orange);color:#fff;display:grid;place-items:center}
+.pop b{display:block;font-size:13.5px}.pop small{font-size:12px;color:var(--grey)}
+.ileg{margin-top:18px;display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:rgba(255,255,255,.6)}
+.ileg span{display:inline-flex;align-items:center;gap:6px}.ileg i{width:10px;height:10px;border-radius:3px}
+@media (max-width:980px){.fwrap{grid-template-columns:1fr;gap:44px}}
+@media (max-width:760px){.fit{margin:0 10px;padding:80px 18px;border-radius:30px}.fit h2{font-size:34px}.fit .fp{font-size:16px}.fpts{grid-template-columns:1fr}.inv{padding:18px}.igrid{gap:4px;grid-template-columns:26px repeat(6,minmax(0,1fr))}.u{height:20px;border-radius:5px}.pop{padding:10px 12px}}
+@media (prefers-reduced-motion:reduce){.u,.pop{transition:none!important;animation:none!important}}
+
+/* ===== section 8: FAQ ===== */
+.faq{padding:150px 20px 150px;background:var(--bg)}
+.fqw{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:80px;align-items:start}
+.faq .eb{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:#fff;border:1px solid rgba(26,29,35,.08);font-size:13px;font-weight:600;color:var(--grey)}
+.faq .eb:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.faq h2{margin-top:18px;font-size:54px;line-height:1.04;font-weight:500;letter-spacing:-.035em}
+.faq h2 span{background:linear-gradient(90deg,var(--amber),var(--orange) 45%,var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.faq .fl2{margin-top:16px;font-size:16px;line-height:1.55;color:var(--grey)}
+.faq .fl2 a{color:var(--orange);font-weight:700;text-decoration:none}
+.fqside{position:sticky;top:110px}
+.qs{display:flex;flex-direction:column;gap:10px}
+.q{border-radius:22px;background:#fff;border:1px solid rgba(26,29,35,.06);transition:box-shadow .3s}
+.q[open]{box-shadow:0 30px 60px -40px rgba(120,40,10,.45)}
+.q summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:22px 24px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.q summary::-webkit-details-marker{display:none}
+.q summary:focus-visible{outline:2px solid var(--orange);outline-offset:2px;border-radius:22px}
+.q summary i{margin-left:auto;width:32px;height:32px;border-radius:50%;flex-shrink:0;background:#F6F2EF;display:grid;place-items:center;transition:transform .35s,background .3s}
+.q summary i:before,.q summary i:after{content:"";position:absolute;width:12px;height:2px;border-radius:2px;background:var(--ink)}
+.q summary i{position:relative}.q summary i:after{transform:rotate(90deg);transition:transform .35s}
+.q[open] summary i{background:var(--orange);transform:rotate(180deg)}.q[open] summary i:before,.q[open] summary i:after{background:#fff}.q[open] summary i:after{transform:rotate(0)}
+.q .ans{padding:0 24px 22px;font-size:16px;line-height:1.6;color:var(--grey);max-width:640px}
+@media (max-width:900px){.fqw{grid-template-columns:1fr;gap:36px}.fqside{position:static}}
+@media (max-width:760px){.faq{padding:90px 12px 100px}.faq h2{font-size:34px}.q summary{padding:18px;font-size:16px}.q .ans{padding:0 18px 18px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.rise,.phone.rise,.card.rise{opacity:1;transform:none;transition:none}.float,.arc .glow,.c-call .av:after,.c-call .bars i{animation:none}}
 
 @media (max-width:1100px){.links{display:none}.c-call{left:calc(50% - 400px)}.c-score{left:calc(50% - 380px)}.c-visit{left:calc(50% + 170px)}.c-wa{left:calc(50% + 180px)}}
@@ -602,6 +661,33 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   </div>
   <p style="text-align:center;margin-top:18px;font-size:12.5px;color:var(--mute)">Sample data shown.</p>
 </section>
+<section class="fit" id="realestate" aria-label="Built for real estate">
+  <div class="fwrap">
+    <div>
+      <span class="eb">Built for real estate</span>
+      <h2>Leo speaks<br><span>real estate.</span></h2>
+      <p class="fp">Projects, towers, units, BHKs, budgets and site visits. Leo knows your inventory and sells from it, like your best salesperson would.</p>
+      <div class="fpts">
+        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M9 17h1M14 17h1"/></svg></span><span><b>Projects &amp; inventory</b><small>Import your units. Leo reads them and knows what's available.</small></span></div>
+        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span><b>Site visits</b><small>Leo books visits and briefs your team before the buyer arrives.</small></span></div>
+        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><span><b>Brochures</b><small>The right project brochure, sent on WhatsApp at the right time.</small></span></div>
+        <div class="fpt"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 3.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg></span><span><b>Buyer details</b><small>BHK, budget, location and who's visiting, saved on every lead.</small></span></div>
+      </div>
+    </div>
+    <div class="inv" id="inv">
+      <div class="ihd"><span><b>Shree Kunj Greens · Tower B</b><small>72 units · 12 floors</small></span><span class="ai"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Read by Leo</span></div>
+      <div class="igrid" aria-hidden="true"><span class="fl">12</span><span class="u b" style="transition-delay:0.02s"></span><span class="u b" style="transition-delay:0.04s"></span><span class="u a" style="transition-delay:0.06s"></span><span class="u b" style="transition-delay:0.08s"></span><span class="u a" style="transition-delay:0.10s"></span><span class="u b" style="transition-delay:0.12s"></span><span class="fl">11</span><span class="u b" style="transition-delay:0.07s"></span><span class="u h" style="transition-delay:0.09s"></span><span class="u b" style="transition-delay:0.11s"></span><span class="u h" style="transition-delay:0.13s"></span><span class="u b" style="transition-delay:0.15s"></span><span class="u b" style="transition-delay:0.17s"></span><span class="fl">10</span><span class="u h" style="transition-delay:0.12s"></span><span class="u a" style="transition-delay:0.14s"></span><span class="u b" style="transition-delay:0.16s"></span><span class="u b" style="transition-delay:0.18s"></span><span class="u a" style="transition-delay:0.20s"></span><span class="u a" style="transition-delay:0.22s"></span><span class="fl">9</span><span class="u a" style="transition-delay:0.17s"></span><span class="u b" style="transition-delay:0.19s"></span><span class="u a" style="transition-delay:0.21s"></span><span class="u hl" id="uHL" style="transition-delay:0.23s"></span><span class="u b" style="transition-delay:0.25s"></span><span class="u a" style="transition-delay:0.27s"></span><span class="fl">8</span><span class="u b" style="transition-delay:0.22s"></span><span class="u b" style="transition-delay:0.24s"></span><span class="u b" style="transition-delay:0.26s"></span><span class="u b" style="transition-delay:0.28s"></span><span class="u a" style="transition-delay:0.30s"></span><span class="u b" style="transition-delay:0.32s"></span><span class="fl">7</span><span class="u a" style="transition-delay:0.27s"></span><span class="u a" style="transition-delay:0.29s"></span><span class="u b" style="transition-delay:0.31s"></span><span class="u a" style="transition-delay:0.33s"></span><span class="u b" style="transition-delay:0.35s"></span><span class="u b" style="transition-delay:0.37s"></span><span class="fl">6</span><span class="u b" style="transition-delay:0.32s"></span><span class="u a" style="transition-delay:0.34s"></span><span class="u h" style="transition-delay:0.36s"></span><span class="u b" style="transition-delay:0.38s"></span><span class="u a" style="transition-delay:0.40s"></span><span class="u h" style="transition-delay:0.42s"></span><span class="fl">5</span><span class="u b" style="transition-delay:0.37s"></span><span class="u a" style="transition-delay:0.39s"></span><span class="u a" style="transition-delay:0.41s"></span><span class="u b" style="transition-delay:0.43s"></span><span class="u a" style="transition-delay:0.45s"></span><span class="u a" style="transition-delay:0.47s"></span><span class="fl">4</span><span class="u a" style="transition-delay:0.42s"></span><span class="u a" style="transition-delay:0.44s"></span><span class="u b" style="transition-delay:0.46s"></span><span class="u a" style="transition-delay:0.48s"></span><span class="u b" style="transition-delay:0.50s"></span><span class="u b" style="transition-delay:0.52s"></span><span class="fl">3</span><span class="u a" style="transition-delay:0.47s"></span><span class="u b" style="transition-delay:0.49s"></span><span class="u h" style="transition-delay:0.51s"></span><span class="u b" style="transition-delay:0.53s"></span><span class="u a" style="transition-delay:0.55s"></span><span class="u a" style="transition-delay:0.57s"></span><span class="fl">2</span><span class="u a" style="transition-delay:0.52s"></span><span class="u a" style="transition-delay:0.54s"></span><span class="u b" style="transition-delay:0.56s"></span><span class="u a" style="transition-delay:0.58s"></span><span class="u a" style="transition-delay:0.60s"></span><span class="u a" style="transition-delay:0.62s"></span><span class="fl">1</span><span class="u h" style="transition-delay:0.57s"></span><span class="u a" style="transition-delay:0.59s"></span><span class="u a" style="transition-delay:0.61s"></span><span class="u h" style="transition-delay:0.63s"></span><span class="u a" style="transition-delay:0.65s"></span><span class="u b" style="transition-delay:0.67s"></span></div>
+      <div class="pop" id="uPop"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span><b>Unit 904 · 3 BHK · Booked</b><small>Rahul Sharma · via Leo</small></span></div>
+      <div class="ileg"><span><i style="background:rgba(22,163,74,.7)"></i>Available</span><span><i style="background:rgba(255,181,71,.75)"></i>On hold</span><span><i style="background:rgba(247,88,49,.85)"></i>Booked</span></div>
+    </div>
+  </div>
+</section>
+<section class="faq" id="faq" aria-label="Frequently asked questions">
+  <div class="fqw">
+    <div class="fqside"><span class="eb">FAQ</span><h2>Questions,<br><span>answered.</span></h2><p class="fl2">Can’t find what you’re looking for? <a href="#demo">Book a demo</a> and we’ll walk you through it.</p></div>
+    <div class="qs"><details class="q" open><summary>What is Leo?<i aria-hidden="true"></i></summary><p class="ans">Leo is the AI inside Leogix Sales. It handles your sales from first lead to final sale: calling buyers, chatting on WhatsApp, following up, booking site visits and keeping every lead up to date.</p></details><details class="q"><summary>What’s the difference between AI Mode and Manual?<i aria-hidden="true"></i></summary><p class="ans">In AI Mode, Leo does the work: calls, follow-ups, visits and updates. In Manual, your team works the leads and Leo assists with call summaries, QA scores and coaching. Nothing happens automatically until you switch back. You can switch anytime from the top bar.</p></details><details class="q"><summary>Can my team take over from Leo?<i aria-hidden="true"></i></summary><p class="ans">Yes. Your team can take over any lead, call or WhatsApp chat with one tap, and hand it back whenever they like.</p></details><details class="q"><summary>Where do my leads come from?<i aria-hidden="true"></i></summary><p class="ans">From your website, ads, forms and walk-ins. Every form response is added to your leads automatically, so nothing slips through.</p></details><details class="q"><summary>Does Leo know my projects and inventory?<i aria-hidden="true"></i></summary><p class="ans">Yes. Add your projects and import your inventory. Leo reads your units and uses them to answer buyers, share the right brochure and book visits.</p></details><details class="q"><summary>Can I see what Leo said on a call?<i aria-hidden="true"></i></summary><p class="ans">Every call has a recording, a transcript, an AI summary and a QA score, all saved on the lead.</p></details><details class="q"><summary>How do I get started?<i aria-hidden="true"></i></summary><p class="ans">Book a demo and the Leogix team will set up your projects, connect your lead sources and walk your team through it.</p></details></div>
+  </div>
+</section>
 
 
 <script>
@@ -675,6 +761,14 @@ h1 .g{background:linear-gradient(100deg,var(--amber) 0%,var(--orange) 45%,var(--
   cards.forEach(c=>io.observe(c));
   const fp=document.getElementById('fPlay'),hear=document.getElementById('hear');if(fp&&hear)fp.addEventListener('click',()=>hear.click());
 })();
+
+// ===== section 7: inventory fills in, then a unit gets booked =====
+(()=>{const inv=document.getElementById('inv'),hl=document.getElementById('uHL'),pop=document.getElementById('uPop');
+  function place(){const r=hl.getBoundingClientRect(),b=inv.getBoundingClientRect();let x=r.left-b.left+r.width/2-pop.offsetWidth/2;x=Math.max(10,Math.min(x,b.width-pop.offsetWidth-10));pop.style.left=x+'px';pop.style.top=(r.top-b.top-pop.offsetHeight-12)+'px'}
+  place();addEventListener('resize',place);
+  const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){place();inv.classList.add('on');io.disconnect()}},{threshold:.35});io.observe(inv)})();
+// ===== section 8: one FAQ open at a time =====
+(()=>{const qs=[...document.querySelectorAll('.faq .q')];qs.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)qs.forEach(o=>{if(o!==d)o.open=false})}))})();
 </script>
 </body>
 </html>
