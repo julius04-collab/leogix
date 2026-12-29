@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaale Kulfi Wala · Slow-cooked kulfi since 1950</title>
+<meta name="description" content="Kaale Kulfi Wala has been slow-cooking milk into dense, creamy kulfi since 1950. Rabdi kesar pista, paan, gulab, mango, matka kulfi and special falooda.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#story">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <a href="#top" class="nav-logo" aria-label="Kaale Kulfi Wala, back to top"><img src="assets/logo.png" alt="Kaale Kulfi Wala"></a>
+  <nav aria-label="Main">
+    <a href="#story">Our story</a>
+    <a href="#flavours">Flavours</a>
+    <a href="#matka">Matka</a>
+    <a href="#falooda">Falooda</a>
+  </nav>
+  <a href="#visit" class="btn btn-cream">Find us</a>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="top" class="sec hero" data-scene="hero">
+  <div class="wrap two">
+    <div class="copy">
+      <img class="hero-badge" src="assets/logo.png" alt="Kaale Kulfi Wala, since 1950">
+      <h1>Milk, time and a little <em>magic.</em></h1>
+      <p class="lead">Since 1950 we've simmered milk for hours, folded in saffron, pistachio and fruit, and frozen it into the dense, creamy kulfi that generations have grown up on.</p>
+      <div class="ctas"><a href="#flavours" class="btn btn-cream">See the flavours</a><a href="#story" class="btn btn-line">Our story</a></div>
+    </div>
+    <div class="slot"></div>
+  </div>
+  <a href="#story" class="scroll-hint"><span>Follow the kulfi</span><i aria-hidden="true"></i></a>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band-track"><span>Rabdi Kesar Pista ✦ Paan ✦ Gulab ✦ Mango ✦ Pineapple ✦ Chocolate ✦ Jamun ✦ Matka Kulfi ✦ Falooda ✦&nbsp;</span><span>Rabdi Kesar Pista ✦ Paan ✦ Gulab ✦ Mango ✦ Pineapple ✦ Chocolate ✦ Jamun ✦ Matka Kulfi ✦ Falooda ✦&nbsp;</span></div></div>
+
+<!-- STORY -->
+<section id="story" class="sec story" data-scene="story">
+  <svg class="drip" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v22c-30 0-34 40-62 40s-24-34-58-34-30 52-64 52-30-44-60-44-26 22-56 22-36-38-70-38-32 58-66 58-32-50-62-50-30 28-60 28-34-36-68-36-30 46-62 46-28-40-58-40-30 26-62 26-34-46-66-46-34 56-68 56-32-42-62-42-30 20-60 20-36-30-70-30-30 48-62 48-30-48-62-48-32 30-64 30-34-40-66-40-30 54-62 54-34-36-66-36-28 18-56 18-32-26-64-26-30 38-60 38S0 26 0 22z" fill="#8E0B1F"/></svg>
+  <div class="wrap two flip">
+    <div class="slot"></div>
+    <div class="copy">
+      <p class="eyebrow">Our story · Since 1950</p>
+      <h2>It all starts with a pot of milk.</h2>
+      <p class="lead">Kaale Kulfi Wala began in 1950 with one pot, one cart and one recipe. <span class="ph">[Founder's story from Arnav: who Kaale was, where the first cart stood, and how the family carried it on.]</span></p>
+      <ol class="steps">
+        <li><b>Simmer</b><span>Fresh milk cooks slowly for hours until it's thick, golden and naturally sweet.</span></li>
+        <li><b>Flavour</b><span>Saffron, cardamom, pistachio and real fruit go in by hand.</span></li>
+        <li><b>Freeze</b><span>No air is whipped in, so every bite is dense, creamy and slow to melt.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVOURS (sticky) -->
+<section id="flavours" class="flavours" data-scene="flavours">
+  <div class="flav-sticky">
+    <div class="wrap two">
+      <div class="copy">
+        <p class="eyebrow">The flavours · <span id="fcount">01 / 07</span></p>
+        <div class="flav-names" id="fnames"></div>
+        <h2 id="fname">Rabdi Kesar Pista</h2>
+        <p class="lead" id="fdesc">Thick rabdi with saffron and pistachio. The one everyone starts with.</p>
+        <p class="flav-tags" id="ftags"></p>
+      </div>
+      <div class="slot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MATKA -->
+<section id="matka" class="sec matka" data-scene="matka">
+  <div class="wrap two flip">
+    <div class="slot"></div>
+    <div class="copy">
+      <p class="eyebrow">House special</p>
+      <h2>Matka Kulfi</h2>
+      <p class="lead">Set in a small clay pot and served right in it. The clay keeps it cold for longer and gives it a gentle, earthy taste you won't find anywhere else.</p>
+      <p class="script">the way it was always made</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILY PACKS -->
+<section id="family" class="sec family" data-scene="family">
+  <div class="wrap two">
+    <div class="copy">
+      <p class="eyebrow">Family combo</p>
+      <h2>Take some home.</h2>
+      <p class="lead">Our family packs come in 100 g tubs or by the kilo, so there's enough for everyone, and a little extra for later.</p>
+      <ul class="packs">
+        <li><b>Fruit Cream</b><span>Creamy, with real chopped fruit</span></li>
+        <li><b>Mango Kulfi</b><span>Ripe mango, slow-cooked milk</span></li>
+        <li><b>Rabri Baraf</b><span>Frozen rabri, rich and nutty</span></li>
+      </ul>
+      <p class="note">Sold by 100 g or 1 kg.</p>
+    </div>
+    <div class="slot"></div>
+  </div>
+</section>
+
+<!-- FALOODA -->
+<section id="falooda" class="sec falooda" data-scene="falooda">
+  <div class="wrap two flip">
+    <div class="slot"></div>
+    <div class="copy">
+      <p class="eyebrow">The grand finale</p>
+      <h2>Special Falooda</h2>
+      <p class="lead">Rose syrup, soft falooda noodles, basil seeds and chilled milk, layered tall and crowned with kulfi.</p>
+      <ul class="packs two-up">
+        <li><b>Special Rabdi Falooda</b><span>Topped with thick rabdi</span></li>
+        <li><b>Special Kulfi Falooda</b><span>Topped with a whole kulfi</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit" class="sec visit" data-scene="visit">
+  <svg class="drip" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v22c-30 0-34 40-62 40s-24-34-58-34-30 52-64 52-30-44-60-44-26 22-56 22-36-38-70-38-32 58-66 58-32-50-62-50-30 28-60 28-34-36-68-36-30 46-62 46-28-40-58-40-30 26-62 26-34-46-66-46-34 56-68 56-32-42-62-42-30 20-60 20-36-30-70-30-30 48-62 48-30-48-62-48-32 30-64 30-34-40-66-40-30 54-62 54-34-36-66-36-28 18-56 18-32-26-64-26-30 38-60 38S0 26 0 22z" fill="#F7B6C8"/></svg>
+  <div class="wrap two">
+    <div class="copy">
+      <p class="eyebrow">Come say hi</p>
+      <h2>Find the cart.</h2>
+      <div class="visit-grid">
+        <div><b>Where</b><span class="ph">[Shop address]</span></div>
+        <div><b>Open</b><span class="ph">[Opening hours]</span></div>
+        <div><b>Call or WhatsApp</b><span class="ph">[Phone number]</span></div>
+        <div><b>Instagram</b><span class="ph">[@handle]</span></div>
+      </div>
+      <div class="ctas"><a href="#" class="btn btn-cream">Get directions</a><a href="#" class="btn btn-line">Message us</a></div>
+    </div>
+    <div class="slot"></div>
+  </div>
+  <footer class="foot">
+    <img src="assets/logo.png" alt="Kaale Kulfi Wala" class="foot-logo">
+    <p>Slow-cooked kulfi since 1950.</p>
+    <p class="small">© Kaale Kulfi Wala. All rights reserved.</p>
+  </footer>
+</section>
+</main>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
