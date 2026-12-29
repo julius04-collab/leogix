@@ -48,7 +48,7 @@ const FLAVOURS = [
   { name: 'Chocolate Kulfi', desc: 'For the ones who always pick chocolate. Rich and fudgy.', tags: ['Cocoa', 'Fudgy'], body: '#7A4A2D', a: '#3B1F12', b: '#F3D9B5', bg: '#EAD7C6', ink: '#4A2616', kind: ['chunk', 'chunk'] },
   { name: 'Jamun Kulfi', desc: 'Deep purple and sweet-tart, made with Indian blackberry.', tags: ['Jamun', 'Sweet-tart'], body: '#A15DAE', a: '#3F1653', b: '#D9A9E2', bg: '#ECDDF1', ink: '#5A1F70', kind: ['berry', 'berry'] },
 ];
-const MALAI = { body: '#F4D9A2', a: '#7FAE45', b: '#E8701A' };
+const MALAI = { body: '#F3D597', a: '#7FAE45', b: '#E8701A' };
 
 /* ---------- kulfi ---------- */
 const kulfiRoot = new THREE.Group(); scene.add(kulfiRoot);
@@ -57,14 +57,10 @@ const barMat = new THREE.MeshPhysicalMaterial({ color: MALAI.body, roughness: .5
 const bar = new THREE.Mesh(new RoundedBoxGeometry(1.3, 2.2, .66, 6, .32), barMat); bar.position.y = .55; kulfi.add(bar);
 const woodMat = new THREE.MeshStandardMaterial({ color: '#D9A466', roughness: .85, bumpMap: noiseTex, bumpScale: .3 });
 const stick = new THREE.Mesh(new RoundedBoxGeometry(.34, 1.5, .12, 4, .06), woodMat); stick.position.y = -1.05; kulfi.add(stick);
-// drips
-[[-.3, .1], [.22, .22]].forEach(([x, l]) => {
-  const d = new THREE.Mesh(new THREE.CapsuleGeometry(.11, l, 8, 16), barMat); d.position.set(x, -.5 - l / 2, .17); kulfi.add(d);
-});
 // toppings
 const topA = new THREE.MeshStandardMaterial({ color: MALAI.a, roughness: .6 });
 const topB = new THREE.MeshStandardMaterial({ color: MALAI.b, roughness: .5 });
-const nutGeo = new THREE.IcosahedronGeometry(.075, 0), strandGeo = new THREE.CylinderGeometry(.018, .018, .26, 5);
+const nutGeo = new THREE.DodecahedronGeometry(.08, 0), strandGeo = new THREE.CylinderGeometry(.018, .018, .26, 5);
 for (let i = 0; i < 46; i++) {
   const strand = i % 3 === 2;
   const m = new THREE.Mesh(strand ? strandGeo : nutGeo, strand ? topB : topA);
@@ -73,7 +69,7 @@ for (let i = 0; i < 46; i++) {
   m.position.set(x, y + .55 - .55, face * .335);
   if (i > 38) m.position.set((Math.random() - .5) * 1, 1.66, (Math.random() - .5) * .5);
   m.rotation.set(Math.random() * 6, Math.random() * 6, Math.random() * 6);
-  m.scale.setScalar(.7 + Math.random() * .7);
+  const q = .7 + Math.random() * .7; m.scale.set(q, q * (strand ? 1 : .45), q * (strand ? 1 : .8));
   kulfi.add(m);
 }
 const KULFI_H = 3.4;
@@ -98,8 +94,29 @@ function makeOrbit(kinds, colA, colB, n = 18) {
   g.scale.setScalar(0.001); g.userData.target = 0; kulfiRoot.add(g); return g;
 }
 const orbits = FLAVOURS.map(f => makeOrbit(f.kind, f.a, f.b));
-const heroOrbit = makeOrbit(['nut', 'strand', 'spark'], '#7FAE45', '#F6B81E', 16);
 const visitOrbit = makeOrbit(['spark', 'nut', 'spark'], '#F6B81E', '#FFF4D6', 18);
+
+
+/* ---------- hero ingredient field ---------- */
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const bumpy = (o = {}) => ({ roughness: .55, bumpMap: noiseTex, bumpScale: 1.2, ...o });
+const tear = (() => { const p = []; for (let i = 0; i <= 24; i++) { const y = -1 + i / 12; const r = Math.sqrt(Math.max(0, 1 - y * y)) * (.35 + .65 * Math.pow((1 - y) / 2, .8)); p.push(new THREE.Vector2(r * .5, y * .5)); } const g = new THREE.LatheGeometry(p, 32); g.rotateZ(Math.PI / 2); return g; })();
+const ING = {
+  pistachio: () => { const g = new THREE.Group(); const k = new THREE.Mesh(new THREE.SphereGeometry(.3, 32, 20), new THREE.MeshPhysicalMaterial(bumpy({ color: '#9CC25A', clearcoat: .4, clearcoatRoughness: .4 }))); k.scale.set(1, .6, .5); const skin = new THREE.Mesh(new THREE.SphereGeometry(.302, 32, 20, 0, Math.PI * 2, 0, 1.1), new THREE.MeshStandardMaterial(bumpy({ color: '#8C4A63', roughness: .7 }))); skin.scale.copy(k.scale); skin.rotation.z = -1.2; g.add(k, skin); return g; },
+  cardamom: () => { const m = new THREE.Mesh(tear, new THREE.MeshStandardMaterial(bumpy({ color: '#A9BF72', roughness: .75, bumpScale: 3 }))); m.scale.set(.52, .28, .28); return m; },
+  almond: () => { const m = new THREE.Mesh(tear, new THREE.MeshStandardMaterial(bumpy({ color: '#B57445', roughness: .7, bumpScale: 2.2 }))); m.scale.set(.7, .44, .2); return m; },
+  saffron: () => { const pts = [0, 1, 2, 3].map(i => new THREE.Vector3(i * .16, Math.sin(i * 1.3) * .07, Math.cos(i) * .05)); const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 20, .022, 6), new THREE.MeshStandardMaterial({ color: '#D9420B', roughness: .45 })); return m; },
+  petal: () => { const m = new THREE.Mesh(new THREE.SphereGeometry(.42, 32, 16, 0, 1.5, 0, 1.2), new THREE.MeshPhysicalMaterial({ color: '#E95E86', roughness: .45, sheen: 1, sheenColor: new THREE.Color('#ffd1dc'), side: THREE.DoubleSide })); return m; },
+  mango: () => new THREE.Mesh(new RoundedBoxGeometry(.4, .4, .4, 4, .08), new THREE.MeshPhysicalMaterial({ color: '#FFA526', roughness: .3, clearcoat: .8, clearcoatRoughness: .2, transmission: .15, thickness: .4 })),
+};
+const heroField = new THREE.Group(); scene.add(heroField);
+const kinds = ['pistachio', 'pistachio', 'cardamom', 'almond', 'saffron', 'saffron', 'petal', 'mango', 'pistachio', 'almond', 'petal', 'cardamom'];
+for (let i = 0; i < 26; i++) {
+  let nx, ny; do { nx = rnd() - .5; ny = rnd() - .5; } while ((Math.abs(nx) < .17 && ny > -.08) || (Math.abs(nx) < .3 && ny < -.2 && ny > -.42 && rnd() < .7));
+  const m = ING[kinds[i % kinds.length]](); const z = rnd() * 4.4 - 3;
+  m.userData = { nx, ny, z, s: (.55 + rnd() * .45) * (kinds[i % kinds.length] === 'saffron' ? 1.6 : 1), r0: new THREE.Euler((rnd() - .5) * .9, (rnd() - .5) * .9, rnd() * 6), rs: new THREE.Vector3((rnd() - .5) * .3, (rnd() - .5) * .3, rnd() - .5), ph: rnd() * 6 };
+  heroField.add(m);
+}
 
 /* ---------- story: kadai of milk ---------- */
 function lathe(pts, mat, seg = 64) { return new THREE.Mesh(new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg), mat); }
@@ -177,7 +194,7 @@ const order = ['hero', 'story', 'flavours', 'matka', 'family', 'falooda', 'visit
 const props = { story: kadai, matka, family: tubs, falooda: glassG };
 // kulfi pose per section: offset (fraction of slot), size (fraction of slot height), tilt, flip
 const POSE = {
-  hero: { ox: 0, oy: 0, size: .9, tilt: -.22, spin: true },
+  hero: { ox: 0, oy: 0, size: .96, tilt: -.08, spin: false },
   story: { ox: .02, oy: .24, size: .42, tilt: .5, spin: true },
   flavours: { ox: 0, oy: 0, size: .66, tilt: -.12, spin: true },
   matka: { ox: 0, oy: .1, size: .5, tilt: Math.PI - .08, spin: true },
@@ -239,7 +256,7 @@ function frame(now) {
   if (active === 'flavours') { const r = S.flavours.el.getBoundingClientRect(); const p = THREE.MathUtils.clamp(-r.top / (r.height - vh), 0, .999); flav = Math.floor(p * FLAVOURS.length); setFlavour(flav); }
 
   // kulfi target
-  const tx = box.x + P.ox * box.w, ty = box.y + P.oy * box.h, ts = box.h * P.size / KULFI_H;
+  const tx = box.x + P.ox * box.w, ty = box.y + P.oy * box.h, ts = box.h * P.size * (active === 'hero' && vw < 860 ? .8 : 1) / KULFI_H;
   const k = reduce || location.search.includes('snap') ? 60 : 5;
   const dx = tx - cur.x, dy = ty - cur.y;
   cur.x += dx * ease(k, dt); cur.y += dy * ease(k, dt); cur.s += (ts - cur.s) * ease(k, dt);
@@ -247,8 +264,10 @@ function frame(now) {
   const travel = Math.min(1, Math.hypot(dx, dy) / 3);
   kulfiRoot.position.set(cur.x, cur.y + (reduce ? 0 : Math.sin(t * 1.6) * .05 * cur.s * 4), 0);
   kulfiRoot.scale.setScalar(cur.s);
-  if (!reduce) spin += dt * (.6 + travel * 6);
-  kulfi.rotation.set(-mouse.y * .3 + travel * .4, spin + mouse.x * .5, cur.tilt + Math.sin(t * .9) * .06);
+  if (!reduce) spin += dt * (P.spin ? .6 + travel * 6 : travel * 6);
+  if (!P.spin) { const tw = Math.round(spin / (Math.PI * 2)) * Math.PI * 2; spin += (tw - spin) * ease(3, dt); }
+  const sway = P.spin || reduce ? 0 : Math.sin(t * .7) * .28;
+  kulfi.rotation.set(-mouse.y * .25 + travel * .4 + (P.spin ? 0 : .08), spin + sway + mouse.x * .45, cur.tilt + Math.sin(t * .9) * .05);
 
   // colours
   const tgt = flav !== null ? FLAVOURS[flav] : active === 'falooda' ? { body: '#F9CAD5', a: '#7FAE45', b: '#E2456C' } : active === 'family' ? { body: '#FFC23E', a: '#FF961C', b: '#FFF0CC' } : MALAI;
@@ -257,12 +276,22 @@ function frame(now) {
 
   // orbits
   orbits.forEach((o, i) => o.userData.target = flav === i ? 1 : 0);
-  heroOrbit.userData.target = active === 'hero' ? 1 : 0; visitOrbit.userData.target = active === 'visit' ? 1 : 0;
-  for (const o of [...orbits, heroOrbit, visitOrbit]) {
+  visitOrbit.userData.target = active === 'visit' ? 1 : 0;
+  for (const o of [...orbits, visitOrbit]) {
     const s = o.scale.x + (o.userData.target - o.scale.x) * ease(6, dt); o.scale.setScalar(Math.max(.001, s)); o.visible = s > .01;
     if (!o.visible) continue;
     for (const m of o.userData.items) { const u = m.userData; const a = u.a + t * u.sp * (reduce ? 0 : 1); m.position.set(Math.cos(a) * u.r, u.y + Math.sin(t + u.a) * .15, Math.sin(a) * u.r * .7); if (!reduce) m.rotation.set(m.rotation.x + u.rs.x * dt, m.rotation.y + u.rs.y * dt, m.rotation.z + u.rs.z * dt); }
   }
+
+
+  // hero field
+  { const r = S.hero.el.getBoundingClientRect(); heroField.visible = r.bottom > 0;
+    if (heroField.visible) { const [cx, cy] = toWorld(r.left + r.width / 2, r.top + r.height / 2); const w = r.width / vw * WW, h = r.height / vh * WH, scrolled = -r.top / vh * WH;
+      const intro = Math.min(1, t / 1.4), pop = reduce ? 1 : backOut(intro);
+      heroField.children.forEach((m, i) => { const u = m.userData, depth = 1 + u.z * .12;
+        m.position.set(cx + u.nx * w * 1.04 + mouse.x * u.z * .18, cy - u.ny * h + scrolled * (depth - 1) * 1.2 + (reduce ? 0 : Math.sin(t * .8 + u.ph) * .12) - mouse.y * u.z * .1, u.z);
+        m.scale.setScalar(Math.max(.001, u.s * pop * Math.min(1, WW / 9)));
+        m.rotation.set(u.r0.x + (reduce ? 0 : t * u.rs.x * .6), u.r0.y + (reduce ? 0 : t * u.rs.y * .6), u.r0.z + (reduce ? 0 : t * u.rs.z * .4)); }); } }
 
   // props follow their section slot
   for (const [name, obj] of Object.entries(props)) {
