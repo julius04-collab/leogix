@@ -37,18 +37,69 @@
     c.addEventListener('focusin', () => cards.forEach(o => o.classList.toggle('is-hot', o === c)));
   });
 
-  // menu tabs
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  function select(tab) {
-    tabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t));
-    t.addEventListener('keydown', e => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; select(n); n.focus();
-    });
+  // menu carousel
+  const ITEMS = [
+    ['kulfi', 'Rabdi Kesar Pista', 'Pista.', 'Thick rabdi with saffron and pistachio. Our classic.', 'Bestseller', '#F4C542', null],
+    ['kulfi', 'Paan Kulfi', 'Paan.', 'Betel leaf, gulkand and fennel. A sweet, cooling end to any meal.', '', '#4F8A3A', null],
+    ['kulfi', 'Gulab Kulfi', 'Gulab.', 'Rose, soft and floral, with a blush of pink in every bite.', '', '#E8678A', null],
+    ['kulfi', 'Mango Kulfi', 'Mango.', 'Ripe mango folded into slow-cooked milk.', 'Fan favourite', '#FFA526', 'img/kulfi-mango.webp'],
+    ['kulfi', 'Pineapple Kulfi', 'Pineapple.', 'Bright, tangy and refreshing.', '', '#F2D33A', null],
+    ['kulfi', 'Chocolate Kulfi', 'Choco.', 'Rich, fudgy and loved by every kid at the counter.', '', '#6B3A22', 'img/kulfi-choco.webp'],
+    ['kulfi', 'Jamun Kulfi', 'Jamun.', 'Deep purple and sweet-tart, made with Indian blackberry.', '', '#7B2D8E', 'img/kulfi-jamun.webp'],
+    ['kulfi', 'Matka Kulfi', 'Matka.', 'Set in a clay pot and served right in it.', 'House special', '#B4532A', 'matka'],
+    ['family', 'Fruit Cream', 'Fruit Cream.', 'Creamy, with real chopped fruit. In 100 g tubs or by the kilo.', '100 g or 1 kg', '#E8678A', 'img/fruit-cream.webp'],
+    ['family', 'Mango Kulfi Tub', 'Take Home.', 'Ripe mango and slow-cooked milk, ready to share.', '100 g or 1 kg', '#FFA526', 'img/kulfi-mango.webp'],
+    ['family', 'Rabri Baraf', 'Rabri.', 'Frozen rabri, rich and nutty.', '100 g or 1 kg', '#C98B2B', null],
+    ['falooda', 'Special Rabdi Falooda', 'Rabdi.', 'Rose syrup, falooda noodles and basil seeds, topped with thick rabdi.', '', '#C8102E', 'img/falooda.webp'],
+    ['falooda', 'Special Kulfi Falooda', 'Falooda.', 'Our tall falooda, crowned with a whole kulfi.', 'Must try', '#B5121B', 'img/falooda.webp'],
+  ];
+  const drawKulfi = c => `<svg viewBox="0 0 120 230" width="150" height="288" role="img" aria-hidden="true"><rect x="51" y="150" width="18" height="74" rx="8" fill="#D9A466"/><path d="M60 8c26 0 40 16 40 40v92c0 14-10 22-22 22H42c-12 0-22-8-22-22V48C20 24 34 8 60 8z" fill="${c}"/><path d="M34 52c0-14 8-26 20-30" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round" fill="none"/><g fill="#fff" fill-opacity=".55"><circle cx="72" cy="40" r="3"/><circle cx="50" cy="70" r="2.5"/><circle cx="80" cy="82" r="3"/><circle cx="44" cy="110" r="2.5"/><circle cx="70" cy="122" r="3"/></g><g fill="#7FAE45"><rect x="58" y="24" width="8" height="5" rx="2" transform="rotate(20 62 26)"/><rect x="78" y="60" width="8" height="5" rx="2" transform="rotate(-30 82 62)"/><rect x="40" y="88" width="8" height="5" rx="2" transform="rotate(40 44 90)"/></g></svg>`;
+  const drawMatka = () => `<svg viewBox="0 0 160 170" width="230" height="244" role="img" aria-hidden="true"><ellipse cx="80" cy="30" rx="44" ry="12" fill="#F6DA9B"/><path d="M38 30h84c0 8-6 12-6 18 0 10 28 22 28 56 0 34-30 58-64 58s-64-24-64-58c0-34 28-46 28-56 0-6-6-10-6-18z" fill="#B4532A"/><path d="M28 96h104" stroke="#FFE6B8" stroke-width="6"/><path d="M30 112l10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10" stroke="#FFE6B8" stroke-width="4" fill="none"/><ellipse cx="80" cy="30" rx="44" ry="12" fill="none" stroke="#8F3B1C" stroke-width="5"/><g fill="#7FAE45"><circle cx="66" cy="28" r="3"/><circle cx="90" cy="32" r="3"/><circle cx="78" cy="24" r="2.5"/></g></svg>`;
+  const cardsEl = document.getElementById('cards'), word = document.getElementById('sword'), simg = document.getElementById('simg');
+  const count = document.getElementById('mcount'), bar = document.getElementById('mbar'), live = document.getElementById('mlive');
+  document.getElementById('mtotal').textContent = String(ITEMS.length).padStart(2, '0');
+  const mcards = ITEMS.map(([cat, name, , desc, tag, col], i) => {
+    const el = document.createElement('article'); el.className = 'card'; el.style.setProperty('--c', col);
+    el.innerHTML = `<span class="swatch" aria-hidden="true"></span>${tag ? `<span class="tag">${tag}</span>` : '<span></span>'}<div><h3>${name}</h3><p>${desc}</p></div>`;
+    el.addEventListener('click', () => go(i)); cardsEl.appendChild(el); return el;
   });
-  document.querySelectorAll('.sig-link').forEach(a => a.addEventListener('click', () => { const t = document.getElementById('t-' + a.dataset.tab); if (t) select(t); }));
+  let cur = 0, first = true;
+  const imgCache = {};
+  function fitWord() { word.style.fontSize = ''; const max = word.parentElement.clientWidth * .94; if (word.scrollWidth > max) word.style.fontSize = (parseFloat(getComputedStyle(word).fontSize) * max / word.scrollWidth) + 'px'; }
+  function layout() {
+    const mob = innerWidth < 820, D = mob ? 172 : Math.min(400, Math.max(240, innerWidth * .26));
+    mcards.forEach((el, i) => {
+      let o = i - cur; const n = ITEMS.length; if (o > n / 2) o -= n; if (o < -n / 2) o += n;
+      el.classList.toggle('is-cur', o === 0); el.classList.toggle('is-far', Math.abs(o) > 1);
+      el.setAttribute('aria-hidden', o === 0 ? 'false' : 'true'); el.tabIndex = Math.abs(o) === 1 ? 0 : -1;
+      const x = o * D, y = o === 0 ? (mob ? 60 : 120) : (mob ? 100 : 150), r = o * (mob ? 12 : 10), s = Math.abs(o) > 1 ? .8 : 1;
+      el.style.transform = `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${r}deg) scale(${s})`;
+      el.style.zIndex = 10 - Math.abs(o);
+    });
+  }
+  function go(i) {
+    const n = ITEMS.length; i = (i + n) % n; if (i === cur && !first) return; cur = i;
+    const [cat, name, w, desc, , col, img] = ITEMS[i];
+    layout();
+    count.textContent = String(i + 1).padStart(2, '0'); bar.style.width = ((i + 1) / n * 100) + '%';
+    document.querySelectorAll('.cats button').forEach(b => b.setAttribute('aria-pressed', b.dataset.cat === cat));
+    live.textContent = `${name}, ${i + 1} of ${n}. ${desc}`;
+    const swap = () => {
+      word.textContent = w; fitWord();
+      simg.innerHTML = img === 'matka' ? drawMatka() : img ? `<img src="${img}" alt="">` : drawKulfi(col);
+      word.classList.remove('out'); simg.classList.remove('out');
+    };
+    if (first || reduce) { swap(); first = false; return; }
+    word.classList.add('out'); simg.classList.add('out'); setTimeout(swap, 280);
+  }
+  document.getElementById('mprev').addEventListener('click', () => go(cur - 1));
+  document.getElementById('mnext').addEventListener('click', () => go(cur + 1));
+  document.querySelectorAll('.cats button').forEach(b => b.addEventListener('click', () => go(ITEMS.findIndex(it => it[0] === b.dataset.cat))));
+  document.getElementById('menu').addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(cur + 1); if (e.key === 'ArrowLeft') go(cur - 1); });
+  const stage = document.getElementById('stage'); let sx = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); });
+  addEventListener('resize', () => { layout(); fitWord(); });
+  go(0);
+  document.querySelectorAll('.sig-link').forEach(a => a.addEventListener('click', () => go(+a.dataset.item)));
 })();

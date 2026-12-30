@@ -88,61 +88,45 @@
       <article class="sig-card reveal">
         <div class="sig-img"><img src="img/kulfi-mango.webp" alt="Two mango kulfi on sticks" loading="lazy" width="620" height="930"></div>
         <h3>Mango Kulfi</h3><p>Creamy. Fruity. Irresistible.</p>
-        <a href="#menu" class="sig-link" data-tab="kulfi">View Details <span aria-hidden="true">→</span></a>
+        <a href="#menu" class="sig-link" data-item="3">View Details <span aria-hidden="true">→</span></a>
       </article>
       <article class="sig-card is-hot reveal">
         <div class="sig-img"><img src="img/falooda.webp" alt="Kulfi falooda in a tall glass" loading="lazy" width="640" height="960"></div>
         <h3>Kulfi Falooda</h3><p>Layered. Chilled. Royal.</p>
-        <a href="#menu" class="sig-link" data-tab="falooda">View Details <span aria-hidden="true">→</span></a>
+        <a href="#menu" class="sig-link" data-item="12">View Details <span aria-hidden="true">→</span></a>
       </article>
       <article class="sig-card reveal">
         <div class="sig-img"><img src="img/fruit-cream.webp" alt="Fruit cream with fresh fruit in a glass bowl" loading="lazy" width="366" height="386"></div>
         <h3>Fruit Cream</h3><p>Fresh. Creamy. Delicious.</p>
-        <a href="#menu" class="sig-link" data-tab="family">View Details <span aria-hidden="true">→</span></a>
+        <a href="#menu" class="sig-link" data-item="8">View Details <span aria-hidden="true">→</span></a>
       </article>
     </div>
   </div>
 </section>
 
 <!-- MENU -->
-<section class="menu" id="menu" aria-labelledby="menu-title">
-  <div class="container">
-    <div class="sec-head reveal">
-      <h2 id="menu-title" class="h2">Our Menu</h2>
-      <div class="sec-head-side"><p>Every kulfi starts with milk slow-cooked for hours. Pick your favourite, or try them all.</p></div>
-    </div>
-    <div class="tabs reveal" role="tablist" aria-label="Menu categories">
-      <button role="tab" id="t-kulfi" aria-controls="p-kulfi" aria-selected="true">Kulfi <span>8</span></button>
-      <button role="tab" id="t-family" aria-controls="p-family" aria-selected="false" tabindex="-1">Family Combo <span>3</span></button>
-      <button role="tab" id="t-falooda" aria-controls="p-falooda" aria-selected="false" tabindex="-1">Special Falooda <span>2</span></button>
-    </div>
-
-    <div class="panel" id="p-kulfi" role="tabpanel" aria-labelledby="t-kulfi">
-      <div class="menu-grid">
-        <article class="m-item" style="--c:#F4C542"><i></i><h3>Rabdi Kesar Pista</h3><p>Thick rabdi with saffron and pistachio. Our classic.</p><span class="tag">Bestseller</span></article>
-        <article class="m-item" style="--c:#4F8A3A"><i></i><h3>Paan Kulfi</h3><p>Betel leaf, gulkand and fennel. A sweet, cooling end to any meal.</p></article>
-        <article class="m-item" style="--c:#E8678A"><i></i><h3>Gulab Kulfi</h3><p>Rose, soft and floral, with a blush of pink in every bite.</p></article>
-        <article class="m-item" style="--c:#FFA526"><i></i><h3>Mango Kulfi</h3><p>Ripe mango folded into slow-cooked milk.</p><span class="tag">Fan favourite</span></article>
-        <article class="m-item" style="--c:#F2D33A"><i></i><h3>Pineapple Kulfi</h3><p>Bright, tangy and refreshing.</p></article>
-        <article class="m-item" style="--c:#6B3A22"><i></i><h3>Chocolate Kulfi</h3><p>Rich, fudgy and loved by every kid at the counter.</p></article>
-        <article class="m-item" style="--c:#7B2D8E"><i></i><h3>Jamun Kulfi</h3><p>Deep purple and sweet-tart, made with Indian blackberry.</p></article>
-        <article class="m-item" style="--c:#B4532A"><i></i><h3>Matka Kulfi</h3><p>Set in a clay pot and served right in it.</p><span class="tag">House special</span></article>
-      </div>
-    </div>
-    <div class="panel" id="p-family" role="tabpanel" aria-labelledby="t-family" hidden>
-      <div class="menu-grid three">
-        <article class="m-item" style="--c:#E8678A"><i></i><h3>Fruit Cream</h3><p>Creamy, with real chopped fruit.</p><span class="tag">100 g or 1 kg</span></article>
-        <article class="m-item" style="--c:#FFA526"><i></i><h3>Mango Kulfi</h3><p>Ripe mango and slow-cooked milk, by the tub.</p><span class="tag">100 g or 1 kg</span></article>
-        <article class="m-item" style="--c:#C98B2B"><i></i><h3>Rabri Baraf</h3><p>Frozen rabri, rich and nutty.</p><span class="tag">100 g or 1 kg</span></article>
-      </div>
-    </div>
-    <div class="panel" id="p-falooda" role="tabpanel" aria-labelledby="t-falooda" hidden>
-      <div class="menu-grid two">
-        <article class="m-item" style="--c:#C8102E"><i></i><h3>Special Rabdi Falooda</h3><p>Rose syrup, falooda noodles and basil seeds, topped with thick rabdi.</p></article>
-        <article class="m-item" style="--c:#B5121B"><i></i><h3>Special Kulfi Falooda</h3><p>Our tall falooda, crowned with a whole kulfi.</p><span class="tag">Must try</span></article>
-      </div>
+<section class="menu" id="menu" aria-labelledby="menu-title" aria-roledescription="carousel">
+  <div class="menu-top container">
+    <h2 id="menu-title" class="menu-eyebrow">Our Menu</h2>
+    <div class="cats" role="group" aria-label="Jump to a category">
+      <button type="button" data-cat="kulfi" aria-pressed="true">Kulfi</button>
+      <button type="button" data-cat="family" aria-pressed="false">Family Combo</button>
+      <button type="button" data-cat="falooda" aria-pressed="false">Special Falooda</button>
     </div>
   </div>
+  <div class="stage" id="stage">
+    <p class="stage-word" id="sword" aria-hidden="true">Mango.</p>
+    <div class="cards" id="cards"></div>
+    <div class="stage-img" id="simg" aria-hidden="true"></div>
+    <button type="button" class="nav-arrow prev" id="mprev" aria-label="Previous item"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="nav-arrow next" id="mnext" aria-label="Next item"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="menu-bottom container">
+    <div class="progress" aria-hidden="true"><span id="mbar"></span></div>
+    <a href="#contact" class="btn btn-cream" id="mcta">Order Your First Kulfi</a>
+    <p class="counter"><b id="mcount">01</b>/<span id="mtotal">13</span></p>
+  </div>
+  <p class="sr-only" aria-live="polite" id="mlive"></p>
 </section>
 
 <!-- ABOUT -->
