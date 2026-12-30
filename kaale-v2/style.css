@@ -130,7 +130,7 @@ a{color:inherit}
 .about-left .eyebrow{color:var(--pink)}
 .about-since{margin:0;font:400 clamp(110px,13vw,190px)/.82 var(--modak);color:#6C2611}
 .about-img{position:absolute;right:4%;bottom:-40px;width:min(64%,330px);filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
-.about-lead{font-size:17px;line-height:1.65;margin:22px 0 0}
+.about-lead{font-size:17px;line-height:1.65;margin:18px 0 0}
 .ph{border:1.5px dashed currentColor;border-radius:8px;padding:1px 6px;font-size:.92em;opacity:.9}
 .steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:12px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:2px 16px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,241,223,.16);background:rgba(255,241,223,.05)}
