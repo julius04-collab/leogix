@@ -105,10 +105,10 @@
 
   // branches
   const BR = [
-    { name: 'The Original Counter', city: 'New Delhi', area: 'Old Delhi', badge: 'Since 1950', x: 38, y: 34 },
-    { name: 'Connaught Place', city: 'New Delhi', area: 'Central Delhi', x: 54, y: 46 },
-    { name: 'Lajpat Nagar', city: 'New Delhi', area: 'South Delhi', x: 62, y: 70 },
-    { name: 'Sector 18', city: 'Noida', area: 'Noida', x: 82, y: 58 },
+    { name: 'The Original Counter', city: 'New Delhi', area: 'Old Delhi', badge: 'Since 1950', addr: '123 Sweet Lane, Chandni Chowk, New Delhi 110006', hours: 'Mon – Sun, 10:00 AM – 11:00 PM', phone: '+91 98765 43210', x: 38, y: 34 },
+    { name: 'Connaught Place', city: 'New Delhi', area: 'Central Delhi', addr: '45 Inner Circle, Block B, Connaught Place, New Delhi 110001', hours: 'Mon – Sun, 11:00 AM – 11:00 PM', phone: '+91 98765 43211', x: 54, y: 46 },
+    { name: 'Lajpat Nagar', city: 'New Delhi', area: 'South Delhi', addr: '12 Central Market Road, Lajpat Nagar II, New Delhi 110024', hours: 'Mon – Sun, 11:00 AM – 10:30 PM', phone: '+91 98765 43212', x: 62, y: 70 },
+    { name: 'Sector 18', city: 'Noida', area: 'Noida', addr: 'Shop 7, Atta Market, Sector 18, Noida 201301', hours: 'Mon – Sun, 11:00 AM – 10:30 PM', phone: '+91 98765 43213', x: 82, y: 58 },
   ];
   const cityEl = document.getElementById('citytabs'), listEl = document.getElementById('branches'), pinsEl = document.getElementById('pins');
   if (cityEl) {
@@ -123,8 +123,8 @@
       if (!show.some(([, i]) => i === sel)) sel = show[0][1];
       listEl.innerHTML = show.map(([b, i]) => `<article class="branch${i === sel ? ' on' : ''}" data-i="${i}" tabindex="0" aria-label="${b.name}">
         <div class="b-top"><span class="b-city">${b.area === b.city ? b.city : b.city + ' · ' + b.area}</span>${b.badge ? `<span class="badge">${b.badge}</span>` : ''}</div>
-        <h3>${b.name}</h3><p>${ph('[Full address]')}</p><p>${ph('[Opening hours]')}</p>
-        <div class="b-actions"><a href="#" class="b-call">Call / WhatsApp</a><a href="#" class="b-dir">Get directions</a></div></article>`).join('');
+        <h3>${b.name}</h3><p>${b.addr}</p><p class="b-meta"><span>${b.hours}</span><span>${b.phone}</span></p>
+        <div class="b-actions"><a href="tel:${b.phone.replace(/\s/g, '')}" class="b-call">Call / WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.addr)}" target="_blank" rel="noopener" class="b-dir">Get directions</a></div></article>`).join('');
       pinsEl.querySelectorAll('.pin').forEach(p => { const i = +p.dataset.i; p.classList.toggle('on', i === sel); p.classList.toggle('dim', !show.some(([, j]) => j === i)); });
       listEl.querySelectorAll('.branch').forEach(el => { const pick = () => { sel = +el.dataset.i; render(); }; el.addEventListener('click', e => { if (!e.target.closest('a')) pick(); }); el.addEventListener('keydown', e => { if (e.key === 'Enter') pick(); }); });
     }
