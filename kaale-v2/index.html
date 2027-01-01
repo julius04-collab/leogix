@@ -30,7 +30,7 @@
 
 <!-- HERO -->
 <section class="hero" id="home">
-  <h1 class="hero-word" aria-label="Kulfi"><span>K</span><span>U</span><span>L</span><span>F</span><span>I</span></h1>
+  <h1 class="hero-word" aria-label="Kulfi" data-scroll="word"><span>K</span><span>U</span><span>L</span><span>F</span><span>I</span></h1>
   <div class="beans" aria-hidden="true">
     <img src="img/almond.webp" alt="" class="bean" style="--x:24.6%;--y:20%;--w:6vw;--r:-58deg;--d:1.4">
     <img src="img/almond-blur.webp" alt="" class="bean" style="--x:13.2%;--y:37%;--w:6vw;--r:-100deg;--d:.8">
@@ -43,17 +43,19 @@
     <img src="img/almond-blur.webp" alt="" class="bean" style="--x:6%;--y:62%;--w:4vw;--r:10deg;--d:.6">
     <img src="img/almond-blur.webp" alt="" class="bean" style="--x:93%;--y:56%;--w:3.6vw;--r:-30deg;--d:.5">
   </div>
-  <div class="hero-glass">
-    <img src="img/shadow.webp" alt="" class="hero-shadow" aria-hidden="true">
-    <img src="img/falooda.webp" alt="Kulfi falooda with rose syrup, noodles and a scoop of kulfi" class="hero-falooda" width="640" height="960">
-  </div>
-  <div class="hero-pairs">
-    <img src="img/kulfi-mango.webp" alt="Two mango kulfi on sticks topped with pistachio and almond" width="620" height="930">
-    <img src="img/kulfi-choco.webp" alt="Two chocolate kulfi on sticks topped with nuts" width="620" height="930">
+  <div class="hero-stage" id="hstage" role="region" aria-roledescription="carousel" aria-label="Featured treats">
+    <img src="img/shadow.webp" alt="" class="hp-shadow" aria-hidden="true">
+    <figure class="hp" data-slot="c"><img src="img/falooda.webp" alt="Kulfi falooda with rose syrup, noodles and a scoop of kulfi" width="640" height="960"></figure>
+    <figure class="hp" data-slot="q1"><img src="img/kulfi-mango.webp" alt="Two mango kulfi on sticks topped with pistachio and almond" width="620" height="930"></figure>
+    <figure class="hp" data-slot="q2"><img src="img/kulfi-choco.webp" alt="Two chocolate kulfi on sticks topped with nuts" width="620" height="930"></figure>
+    <figure class="hp" data-slot="wait"><img src="img/kulfi-jamun.webp" alt="Two jamun kulfi with jamun berries" width="700" height="1050"></figure>
+    <figure class="hp" data-slot="wait"><img src="img/kulfi-gulab.webp" alt="Two rose gulab kulfi" width="620" height="930"></figure>
+    <figure class="hp" data-slot="wait"><img src="img/fruit-cream.webp" alt="Fruit cream in a glass bowl" width="620" height="644"></figure>
+    <p class="hp-name" id="hpname" aria-live="polite">Kulfi Falooda</p>
   </div>
   <div class="hero-copy">
     <p>Authentic kulfi, creamy rabdi, and delicious falooda, crafted for unforgettable sweet moments.</p>
-    <a href="#menu" class="btn btn-red btn-icon">Explore Our Menu <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <div class="hero-ctas"><a href="#menu" class="btn btn-red btn-icon">Explore Our Menu <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><button type="button" class="hp-pause" id="hppause" aria-label="Pause the product animation" aria-pressed="false"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="i-play" d="M5 3l8 5-8 5z" fill="currentColor"/></svg></button></div>
   </div>
 </section>
 
@@ -66,12 +68,12 @@
 <!-- PURE INDULGENCE -->
 <section class="indulge reveal" aria-labelledby="indulge-title">
   <h2 id="indulge-title" class="indulge-type">
-    <span class="i-pure">Pure</span>
-    <span class="i-big">Indulgence</span>
-    <span class="i-bite">In every bite.</span>
+    <span class="i-pure" data-slide="-1">Pure</span>
+    <span class="i-big" data-slide="1">Indulgence</span>
+    <span class="i-bite" data-slide="1.4">In every bite.</span>
   </h2>
   <p class="i-tags">Rich ✦ Creamy ✦ Refreshing</p>
-  <img src="img/kulfi-jamun.webp" alt="Two jamun kulfi with fresh jamun berries and leaves" class="indulge-img" width="700" height="1050">
+  <img src="img/kulfi-jamun.webp" alt="Two jamun kulfi with fresh jamun berries and leaves" class="indulge-img" data-par="0.16" data-rot="6" width="700" height="1050">
 </section>
 
 <!-- SIGNATURE -->
@@ -86,17 +88,17 @@
     </div>
     <div class="sig-grid">
       <article class="sig-card reveal">
-        <div class="sig-img"><img src="img/kulfi-mango.webp" alt="Two mango kulfi on sticks" loading="lazy" width="620" height="930"></div>
+        <div class="sig-img" data-par="-0.05"><img src="img/kulfi-mango.webp" alt="Two mango kulfi on sticks" loading="lazy" width="620" height="930"></div>
         <h3>Mango Kulfi</h3><p>Creamy. Fruity. Irresistible.</p>
         <a href="#menu" class="sig-link" data-item="3">View Details <span aria-hidden="true">→</span></a>
       </article>
       <article class="sig-card is-hot reveal">
-        <div class="sig-img"><img src="img/falooda.webp" alt="Kulfi falooda in a tall glass" loading="lazy" width="640" height="960"></div>
+        <div class="sig-img" data-par="-0.08"><img src="img/falooda.webp" alt="Kulfi falooda in a tall glass" loading="lazy" width="640" height="960"></div>
         <h3>Kulfi Falooda</h3><p>Layered. Chilled. Royal.</p>
         <a href="#menu" class="sig-link" data-item="12">View Details <span aria-hidden="true">→</span></a>
       </article>
       <article class="sig-card reveal">
-        <div class="sig-img"><img src="img/fruit-cream.webp" alt="Fruit cream with fresh fruit in a glass bowl" loading="lazy" width="620" height="644"></div>
+        <div class="sig-img" data-par="-0.05"><img src="img/fruit-cream.webp" alt="Fruit cream with fresh fruit in a glass bowl" loading="lazy" width="620" height="644"></div>
         <h3>Fruit Cream</h3><p>Fresh. Creamy. Delicious.</p>
         <a href="#menu" class="sig-link" data-item="8">View Details <span aria-hidden="true">→</span></a>
       </article>
@@ -110,8 +112,8 @@
   <div class="container about-grid">
     <div class="about-left reveal">
       <p class="eyebrow">About Us</p>
-      <p class="about-since" aria-hidden="true">Since<br>1950</p>
-      <img src="img/kulfi-choco.webp" alt="Two chocolate kulfi" class="about-img" loading="lazy" width="620" height="930">
+      <p class="about-since" aria-hidden="true" data-par="0.12">Since<br>1950</p>
+      <img src="img/kulfi-choco.webp" alt="Two chocolate kulfi" class="about-img" data-par="0.1" data-rot="-5" loading="lazy" width="620" height="930">
     </div>
     <div class="about-right reveal">
       <h2 id="about-title" class="h2 light">Slow-made kulfi,<br>the way it's always been.</h2>
@@ -139,7 +141,7 @@
       <h2 id="escape-title" class="escape-title">Stop in for a sip.<br>Linger for a while.</h2>
       <a href="#menu" class="btn btn-red btn-icon">Explore Our Menu <span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
-    <div class="escape-photo reveal"><img src="img/escape.webp" alt="Friends laughing and sharing Kaale Kulfi Wala kulfi and falooda" loading="lazy" width="864" height="1152"></div>
+    <div class="escape-photo reveal"><img data-par="0.1" src="img/escape.webp" alt="Friends laughing and sharing Kaale Kulfi Wala kulfi and falooda" loading="lazy" width="864" height="1152"></div>
   </div>
 </section>
 

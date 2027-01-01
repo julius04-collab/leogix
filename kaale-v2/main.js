@@ -16,19 +16,53 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .18 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-  // hero beans: mouse + scroll parallax
+  // hero beans (mouse + scroll) and scroll-linked motion across the page
   const beans = [...document.querySelectorAll('.bean')];
+  const heroWord = document.querySelector('[data-scroll="word"]');
+  const pars = [...document.querySelectorAll('[data-par]')], slides = [...document.querySelectorAll('[data-slide]')];
   let mx = 0, my = 0, cx = 0, cy = 0;
   addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
   function tick() {
     cx += (mx - cx) * .08; cy += (my - cy) * .08;
-    const s = Math.min(scrollY, innerHeight);
+    const vh = innerHeight, s = Math.min(scrollY, vh);
     beans.forEach(b => { const d = parseFloat(b.style.getPropertyValue('--d')) || 1;
       b.style.setProperty('--px', (cx * 40 * d).toFixed(1) + 'px');
       b.style.setProperty('--py', (cy * 30 * d - s * .25 * d).toFixed(1) + 'px'); });
+    if (heroWord) { const p = s / vh; heroWord.style.setProperty('--wy', (p * 120).toFixed(1) + 'px'); heroWord.style.setProperty('--ws', (1 - p * .12).toFixed(3)); heroWord.style.setProperty('--wo', (1 - p * .9).toFixed(3)); }
+    pars.forEach(el => { const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
+      const off = (r.top + r.height / 2 - vh / 2) / vh; // -1..1 around the viewport centre
+      el.style.setProperty('--ty', (off * parseFloat(el.dataset.par) * vh).toFixed(1) + 'px');
+      if (el.dataset.rot) el.style.setProperty('--rt', (off * parseFloat(el.dataset.rot)).toFixed(2) + 'deg'); });
+    slides.forEach(el => { const r = el.closest('section').getBoundingClientRect(); const p = Math.max(0, Math.min(1, (vh - r.top) / (vh * .9)));
+      el.style.setProperty('--tx', ((1 - p) * 180 * parseFloat(el.dataset.slide)).toFixed(1) + 'px'); });
     requestAnimationFrame(tick);
   }
   if (!reduce) requestAnimationFrame(tick);
+
+  // hero product carousel: centre product leaves, the queue moves up, a new one joins on the right
+  const hstage = document.getElementById('hstage');
+  if (hstage) {
+    const items = [...hstage.querySelectorAll('.hp')], nameEl = document.getElementById('hpname'), pauseBtn = document.getElementById('hppause');
+    const NAMES = ['Kulfi Falooda', 'Mango Kulfi', 'Chocolate Kulfi', 'Jamun Kulfi', 'Gulab Kulfi', 'Fruit Cream'];
+    let k = 0, paused = reduce, inView = true, timer = null;
+    const place = () => items.forEach((el, i) => {
+      const o = (i - k + items.length) % items.length;
+      const slot = o === 0 ? 'c' : o === 1 ? 'q1' : o === 2 ? 'q2' : o === items.length - 1 ? 'out' : 'wait';
+      el.dataset.slot = slot; el.setAttribute('aria-hidden', slot === 'c' ? 'false' : 'true');
+    });
+    function next() {
+      k = (k + 1) % items.length; hstage.classList.add('swapping'); nameEl.classList.add('out');
+      place();
+      setTimeout(() => { nameEl.textContent = NAMES[k]; nameEl.classList.remove('out'); hstage.classList.remove('swapping'); }, 700);
+      // once the old product has left, park it off-screen right without animating across
+      setTimeout(() => { items.forEach(el => { if (el.dataset.slot === 'out') { el.classList.add('jump'); el.dataset.slot = 'wait'; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove('jump'))); } }); }, 1200);
+    }
+    const run = () => { clearInterval(timer); if (!paused && inView) timer = setInterval(next, 3400); };
+    new IntersectionObserver(es => { inView = es[0].isIntersecting; run(); }).observe(hstage);
+    pauseBtn.addEventListener('click', () => { paused = !paused; pauseBtn.setAttribute('aria-pressed', paused); pauseBtn.setAttribute('aria-label', paused ? 'Play the product animation' : 'Pause the product animation'); run(); });
+    if (reduce) { pauseBtn.setAttribute('aria-pressed', 'true'); }
+    place(); run();
+  }
 
   // signature cards: hovered card takes the red style
   const cards = [...document.querySelectorAll('.sig-card')];
